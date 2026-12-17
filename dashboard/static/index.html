@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BusinessASSITANT HQ — Dijital Şirket Kontrol Paneli</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Ana menü">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">HQ</div>
+        <div class="brand-meta">
+          <h1 id="company-name">BusinessASSITANT HQ</h1>
+          <p id="company-tagline">Dijital Şirket OS</p>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist" aria-label="Bölümler">
+        <button class="nav-item active" data-view="overview" role="tab" aria-selected="true">
+          <span class="nav-dot"></span> Genel Bakış
+        </button>
+        <button class="nav-item" data-view="board" role="tab" aria-selected="false">
+          <span class="nav-dot"></span> Görev Panosu
+          <span class="nav-badge" id="badge-tasks">0</span>
+        </button>
+        <button class="nav-item" data-view="agents" role="tab" aria-selected="false">
+          <span class="nav-dot"></span> Ajan Kadrosu
+          <span class="nav-badge" id="badge-agents">6</span>
+        </button>
+        <button class="nav-item" data-view="deliverables" role="tab" aria-selected="false">
+          <span class="nav-dot"></span> Çıktılar & Hafıza
+          <span class="nav-badge" id="badge-deliverables">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill" id="sync-status" title="Antigravity dosyalarıyla otomatik senkronizasyon">
+          <span class="pulse-dot"></span>
+          <span>Canlı Senkron</span>
+        </div>
+        <div class="footer-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-open-profile" type="button">Şirket Profili</button>
+          <button class="btn btn-ghost btn-sm" id="btn-toggle-theme" type="button" aria-label="Tema değiştir">Tema</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Genel Bakış</h2>
+          <p class="subtitle" id="view-subtitle">Şirket özeti, aktif öncelikler ve canlı ajan akışı</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-refresh" type="button">Yenile</button>
+          <button class="btn btn-primary" id="btn-new-task" type="button">+ Yeni Görev</button>
+        </div>
+      </header>
+
+      <!-- VIEW: Overview -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Toplam Görev</span>
+            <strong class="kpi-value" id="kpi-total">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Devam Eden</span>
+            <strong class="kpi-value accent-cyan" id="kpi-progress">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Tamamlanan</span>
+            <strong class="kpi-value accent-green" id="kpi-done">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Üretilen Çıktı</span>
+            <strong class="kpi-value accent-indigo" id="kpi-deliverables">0</strong>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Aktif Şirket Odakları</h3>
+              <button class="btn btn-ghost btn-sm" id="btn-edit-focus" type="button">Düzenle</button>
+            </div>
+            <p class="mission-text" id="overview-mission"></p>
+            <ul class="focus-list" id="overview-focus-list"></ul>
+
+            <div class="quick-launch">
+              <h4>Antigravity Hızlı Komutlar</h4>
+              <p class="muted">Bir komuta tıkla, kopyala ve Antigravity sohbetine yapıştır:</p>
+              <div class="chip-row" id="quick-command-chips"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Canlı Aktivite Akışı</h3>
+              <span class="muted" id="activity-count"></span>
+            </div>
+            <ul class="activity-list" id="activity-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Kanban Board -->
+      <section class="view" id="view-board">
+        <div class="filter-bar" id="board-filters"></div>
+        <div class="kanban-grid">
+          <div class="kanban-col" data-status="todo">
+            <div class="col-header">
+              <span>Yapılacak</span>
+              <span class="col-count" id="count-todo">0</span>
+            </div>
+            <div class="col-cards" id="col-todo"></div>
+          </div>
+          <div class="kanban-col" data-status="in_progress">
+            <div class="col-header">
+              <span>Devam Ediyor</span>
+              <span class="col-count" id="count-in_progress">0</span>
+            </div>
+            <div class="col-cards" id="col-in_progress"></div>
+          </div>
+          <div class="kanban-col" data-status="review">
+            <div class="col-header">
+              <span>İncelemede</span>
+              <span class="col-count" id="count-review">0</span>
+            </div>
+            <div class="col-cards" id="col-review"></div>
+          </div>
+          <div class="kanban-col" data-status="done">
+            <div class="col-header">
+              <span>Tamamlandı</span>
+              <span class="col-count" id="count-done">0</span>
+            </div>
+            <div class="col-cards" id="col-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Agents -->
+      <section class="view" id="view-agents">
+        <div class="agents-grid" id="agents-grid"></div>
+      </section>
+
+      <!-- VIEW: Deliverables -->
+      <section class="view" id="view-deliverables">
+        <div class="deliverables-layout">
+          <div class="panel deliverables-list-panel">
+            <div class="panel-header">
+              <h3>Belgeler & Çıktılar</h3>
+            </div>
+            <div class="deliverable-items" id="deliverables-list"></div>
+          </div>
+          <div class="panel deliverable-viewer-panel">
+            <div class="panel-header">
+              <h3 id="viewer-title">Bir belge seçin</h3>
+              <span class="muted" id="viewer-path"></span>
+            </div>
+            <article class="markdown-body" id="viewer-content">
+              <p class="muted">Soldaki listeden bir çıktı veya stratejik karar günlüğü seçerek burada okuyabilirsin.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialog: Create / Edit Task -->
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-header">
+        <h3 id="task-dialog-title">Yeni Görev</h3>
+        <button type="button" class="icon-btn" data-close-dialog="task-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="task-id" />
+        <label class="field">
+          <span>Görev Başlığı *</span>
+          <input type="text" id="task-title" required placeholder="Örn: Haftalık LinkedIn içerik planı hazırla" />
+        </label>
+        <label class="field">
+          <span>Açıklama</span>
+          <textarea id="task-desc" rows="3" placeholder="Beklenen çıktı, detaylar veya notlar..."></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Sorumlu Ajan</span>
+            <select id="task-assignee"></select>
+          </label>
+          <label class="field">
+            <span>Durum</span>
+            <select id="task-status">
+              <option value="todo">Yapılacak</option>
+              <option value="in_progress">Devam Ediyor</option>
+              <option value="review">İncelemede</option>
+              <option value="done">Tamamlandı</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Öncelik</span>
+            <select id="task-priority">
+              <option value="high">Yüksek</option>
+              <option value="medium" selected>Orta</option>
+              <option value="low">Düşük</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Etiketler (virgülle ayır)</span>
+          <input type="text" id="task-tags" placeholder="pazarlama, lansman, öncelikli" />
+        </label>
+        <label class="field">
+          <span>Bağlı Çıktı Dosyası (opsiyonel)</span>
+          <input type="text" id="task-deliverable" placeholder="company/deliverables/..." />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger hidden" id="btn-delete-task">Sil</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="task-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Company Profile -->
+  <dialog id="profile-dialog" class="modal">
+    <form id="profile-form" method="dialog">
+      <div class="modal-header">
+        <h3>Şirket Profili</h3>
+        <button type="button" class="icon-btn" data-close-dialog="profile-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-row">
+          <label class="field">
+            <span>Şirket Adı</span>
+            <input type="text" id="prof-name" required />
+          </label>
+          <label class="field">
+            <span>Kurucu Adı</span>
+            <input type="text" id="prof-founder" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Kısa Slogan / Alt Başlık</span>
+          <input type="text" id="prof-tagline" />
+        </label>
+        <label class="field">
+          <span>Misyon / Ne İş Yapıyoruz?</span>
+          <textarea id="prof-mission" rows="3"></textarea>
+        </label>
+        <label class="field">
+          <span>Marka Dili & İletişim Tonu</span>
+          <input type="text" id="prof-voice" />
+        </label>
+        <label class="field">
+          <span>Aktif Odaklar (her satıra bir odak)</span>
+          <textarea id="prof-focus" rows="4"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="profile-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Profili Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

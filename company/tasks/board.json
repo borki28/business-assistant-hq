@@ -1,0 +1,113 @@
+{
+  "nextId": 111,
+  "tasks": [
+    {
+      "id": "T-110",
+      "title": "Coniiwear: Haftalık paylaşım takvimi & profil/Shopier dönüşüm checklist'i",
+      "description": "0-1.000 takipçi aşaması için haftada 5 Reels çekim/yayın takvimi, profil dönüşüm kontrol listesi ve haftalık KPI çizelgesi.",
+      "assignee": "coo",
+      "status": "done",
+      "priority": "high",
+      "tags": ["coniiwear", "takvim", "shopier", "checklist"],
+      "deliverable": "company/deliverables/operations/2026-11-24-coniiwear-haftalik-plan-ve-donusum-checklist.md",
+      "createdAt": "2026-11-24T02:39:00+03:00",
+      "updatedAt": "2026-11-24T02:40:00+03:00"
+    },
+    {
+      "id": "T-109",
+      "title": "Coniiwear: Rakip Reels/reklam keşfi & 2x geliştirme analiz rehberi",
+      "description": "Meta Reklam Kütüphanesi ve Instagram Reels outlier keşif taktikleri, 5 katmanlı 2x geliştirme framework'ü ve haftalık analiz tablosu.",
+      "assignee": "cro",
+      "status": "done",
+      "priority": "high",
+      "tags": ["coniiwear", "rakip-analizi", "reels", "meta-ads"],
+      "deliverable": "company/deliverables/research/2026-11-24-coniiwear-rakip-reels-kesif-ve-gelistirme.md",
+      "createdAt": "2026-11-24T02:39:00+03:00",
+      "updatedAt": "2026-11-24T02:40:00+03:00"
+    },
+    {
+      "id": "T-104",
+      "title": "Coniiwear: Instagram Reels kanca (hook) ve video kurgu şablonları",
+      "description": "Shopier linkine tıklamayı artıracak 10 farklı kısa video kurgusu, ilk 3 saniye kancaları ve özgün marka vurgulu açıklama/CTA şablonları.",
+      "assignee": "cmo",
+      "status": "done",
+      "priority": "high",
+      "tags": ["coniiwear", "instagram", "reels", "shopier"],
+      "deliverable": "company/deliverables/marketing/2026-11-24-coniiwear-reels-kurgu-paketi.md",
+      "createdAt": "2026-11-24T02:35:00+03:00",
+      "updatedAt": "2026-11-24T02:40:00+03:00"
+    },
+    {
+      "id": "T-106",
+      "title": "Coniiwear: Instagram DM hızlı yanıt ve Shopier satış akışı",
+      "description": "Fiyat, numara/kalıp, kargo süresi, değişim/iade ve Shopier ödeme yönlendirmesi için hazır DM yanıt seti.",
+      "assignee": "cso",
+      "status": "done",
+      "priority": "medium",
+      "tags": ["coniiwear", "satış", "dm", "shopier"],
+      "deliverable": "company/deliverables/sales/2026-11-24-coniiwear-dm-ve-shopier-akisi.md",
+      "createdAt": "2026-11-24T02:35:00+03:00",
+      "updatedAt": "2026-11-24T02:40:00+03:00"
+    },
+    {
+      "id": "T-105",
+      "title": "Etsy POD T-Shirt: Niş, trend ve 13 etiket SEO araştırması",
+      "description": "Etsy Print-on-Demand tişört pazarı için yüksek potansiyelli 5 alt niş, rakip analizi ve örnek başlık/etiket (13 tag) şablonları.",
+      "assignee": "cro",
+      "status": "todo",
+      "priority": "high",
+      "tags": ["etsy", "pod", "seo", "araştırma"],
+      "deliverable": "",
+      "createdAt": "2026-11-24T02:35:00+03:00",
+      "updatedAt": "2026-11-24T02:35:00+03:00"
+    },
+    {
+      "id": "T-107",
+      "title": "BIST Portföy & Hisse Takip Aracı / Otomasyonu",
+      "description": "Takip edilen BIST hisseleri için maliyet, ağırlık, hedef/stop notları ve dönemlik bilanço kontrol listesi tutan yerel takip sistemi.",
+      "assignee": "cto",
+      "status": "todo",
+      "priority": "medium",
+      "tags": ["bist", "otomasyon", "takip"],
+      "deliverable": "",
+      "createdAt": "2026-11-24T02:35:00+03:00",
+      "updatedAt": "2026-11-24T02:35:00+03:00"
+    },
+    {
+      "id": "T-108",
+      "title": "3 İş Kolu İçin Haftalık Operasyon & Zaman Planı (SOP)",
+      "description": "Coniiwear video/sipariş operasyonu, Etsy haftalık tasarım yükleme rutini ve BIST haftalık inceleme saatlerini tek çatı altında planla.",
+      "assignee": "coo",
+      "status": "todo",
+      "priority": "medium",
+      "tags": ["operasyon", "haftalık-plan", "sop"],
+      "deliverable": "",
+      "createdAt": "2026-11-24T02:35:00+03:00",
+      "updatedAt": "2026-11-24T02:35:00+03:00"
+    },
+    {
+      "id": "T-102",
+      "title": "Şirket profilini ve aktif işlerini tanımla",
+      "description": "Coniiwear, Etsy POD ve BIST iş kolları şirket profiline işlendi ve başlangıç yol haritası çıkarıldı.",
+      "assignee": "coo",
+      "status": "done",
+      "priority": "high",
+      "tags": ["onboarding", "profil"],
+      "deliverable": "company/deliverables/operations/2026-11-24-is-kollari-yol-haritasi.md",
+      "createdAt": "2026-11-24T02:26:00+03:00",
+      "updatedAt": "2026-11-24T02:35:00+03:00"
+    },
+    {
+      "id": "T-101",
+      "title": "Dijital Şirket altyapısı ve ajan kadrosunun kurulumu",
+      "description": "CEO + 5 departman ajanı, şirket hafızası ve yerel web kontrol panelinin devreye alınması.",
+      "assignee": "ceo",
+      "status": "done",
+      "priority": "high",
+      "tags": ["kurulum", "altyapı"],
+      "deliverable": "company/deliverables/operations/00-sirket-baslangic-rehberi.md",
+      "createdAt": "2026-11-24T02:26:00+03:00",
+      "updatedAt": "2026-11-24T02:26:00+03:00"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ceo",
+    "handle": "@ceo",
+    "name": "Atlas",
+    "role": "CEO / Genel Müdür",
+    "department": "Yönetim & Orkestrasyon",
+    "color": "#6366f1",
+    "badge": "CEO",
+    "status": "active",
+    "skill": "ceo-orchestrator",
+    "deliverablesDir": "company/deliverables/operations",
+    "summary": "Stratejik hedefleri alt görevlere böler, departmanlar arası koordinasyonu sağlar ve yönetici özetleri hazırlar.",
+    "capabilities": [
+      "Görev dağıtımı ve orkestrasyon",
+      "Önceliklendirme ve yol haritası",
+      "Çoklu departman koordinasyonu",
+      "Yönetici özetleri ve karar desteği"
+    ],
+    "quickPrompt": "@ceo Şirketin mevcut görevlerini incele, öncelik sırasını çıkar ve bugünün aksiyon planını oluştur."
+  },
+  {
+    "id": "cto",
+    "handle": "@cto",
+    "name": "Kaan",
+    "role": "CTO / Teknik Lider",
+    "department": "Yazılım, Mimari & Otomasyon",
+    "color": "#06b6d4",
+    "badge": "CTO",
+    "status": "active",
+    "skill": "cto-engineering",
+    "deliverablesDir": "company/deliverables/engineering",
+    "summary": "Teknik mimari tasarlar, kod yazar, otomasyon scriptleri geliştirir ve teknik sorunları çözer.",
+    "capabilities": [
+      "Yazılım geliştirme ve hata ayıklama",
+      "Sistem mimarisi ve teknik dokümantasyon",
+      "İş akışı otomasyonu ve scriptler",
+      "Kod inceleme ve performans iyileştirme"
+    ],
+    "quickPrompt": "@cto Şu teknik ihtiyacım için mimari öneri ve uygulama planı hazırla: [projeni yaz]"
+  },
+  {
+    "id": "cmo",
+    "handle": "@cmo",
+    "name": "Selin",
+    "role": "CMO / Pazarlama Lideri",
+    "department": "İçerik, Pazarlama & Sosyal Medya",
+    "color": "#ec4899",
+    "badge": "CMO",
+    "status": "active",
+    "skill": "cmo-marketing",
+    "deliverablesDir": "company/deliverables/marketing",
+    "summary": "Sosyal medya içerikleri, kampanya kurguları, marka dili ve yüksek dönüşümlü metinler üretir.",
+    "capabilities": [
+      "İçerik takvimi ve sosyal medya planı",
+      "LinkedIn, X, Instagram ve blog metinleri",
+      "Landing page ve reklam metin yazarlığı",
+      "Marka konumlandırma ve kampanya kurgusu"
+    ],
+    "quickPrompt": "@cmo İşim için bu haftalık 5 parçalık içerik planı ve ilk LinkedIn gönderi taslağını hazırla."
+  },
+  {
+    "id": "cso",
+    "handle": "@cso",
+    "name": "Emre",
+    "role": "CSO / Satış & İş Geliştirme",
+    "department": "Müşteri İletişimi & Satış",
+    "color": "#f59e0b",
+    "badge": "CSO",
+    "status": "active",
+    "skill": "cso-sales",
+    "deliverablesDir": "company/deliverables/sales",
+    "summary": "Müşteri teklifleri, soğuk/sıcak iletişim metinleri, satış hunisi ve takip mesajları hazırlar.",
+    "capabilities": [
+      "Müşteri teklif (proposal) taslakları",
+      "E-posta ve DM outreach şablonları",
+      "İtiraz karşılama ve müzakere metinleri",
+      "Müşteri takip ve iş geliştirme planı"
+    ],
+    "quickPrompt": "@cso Potansiyel bir müşteri için profesyonel tanıtım e-postası ve teklif iskeleti hazırla."
+  },
+  {
+    "id": "coo",
+    "handle": "@coo",
+    "name": "Deniz",
+    "role": "COO / Operasyon Lideri",
+    "department": "Proje Yönetimi & Görev Takibi",
+    "color": "#10b981",
+    "badge": "COO",
+    "status": "active",
+    "skill": "coo-operations",
+    "deliverablesDir": "company/deliverables/operations",
+    "summary": "Görev panosunu düzenler, sprint planları çıkarır, standart operasyon prosedürleri (SOP) yazar.",
+    "capabilities": [
+      "Haftalık ve günlük sprint planlama",
+      "Görev panosu ve teslimat takibi",
+      "Standart iş prosedürleri (SOP)",
+      "Toplantı özetleri ve aksiyon listeleri"
+    ],
+    "quickPrompt": "@coo Mevcut işlerimi önceliklendirip bu haftanın operasyon planını oluştur ve görev panosuna ekle."
+  },
+  {
+    "id": "cro",
+    "handle": "@cro",
+    "name": "Mira",
+    "role": "CRO / Araştırma Lideri",
+    "department": "Araştırma, Analiz & Raporlama",
+    "color": "#8b5cf6",
+    "badge": "CRO",
+    "status": "active",
+    "skill": "cro-research",
+    "deliverablesDir": "company/deliverables/research",
+    "summary": "Pazar araştırması, rakip analizi, trend taraması ve karar destek raporları üretir.",
+    "capabilities": [
+      "Rakip ve pazar analizi",
+      "Teknoloji ve sektör trend raporları",
+      "Veri sentezi ve özet brifingler",
+      "Fırsat ve risk değerlendirmesi"
+    ],
+    "quickPrompt": "@cro Şu alan için detaylı pazar ve rakip analizi raporu hazırla: [konuyu yaz]"
+  }
+]

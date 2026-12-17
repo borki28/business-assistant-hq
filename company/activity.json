@@ -1,0 +1,51 @@
+[
+  {
+    "id": "act-007",
+    "agent": "coo",
+    "action": "Coniiwear haftalık takvim & dönüşüm checklist'i tamamlandı (T-110)",
+    "detail": "Haftada 5 Reels çekim/yayın planı ve Instagram/Shopier dönüşüm kontrol listesi kaydedildi.",
+    "timestamp": "2026-11-24T02:40:00+03:00"
+  },
+  {
+    "id": "act-006",
+    "agent": "cro",
+    "action": "Coniiwear rakip Reels keşif & 2x geliştirme rehberi tamamlandı (T-109)",
+    "detail": "Meta Ad Library filtreleri, outlier video bulma ve 5 katmanlı geliştirme şablonu kaydedildi.",
+    "timestamp": "2026-11-24T02:40:00+03:00"
+  },
+  {
+    "id": "act-005",
+    "agent": "cso",
+    "action": "Coniiwear DM hızlı yanıt seti & Shopier akışı tamamlandı (T-106)",
+    "detail": "7 hazır DM yanıt şablonu (/fiyat, /kalip, /guven, /takip vb.) ve yorum-DM dönüşüm akışı kaydedildi.",
+    "timestamp": "2026-11-24T02:40:00+03:00"
+  },
+  {
+    "id": "act-004",
+    "agent": "cmo",
+    "action": "Coniiwear 10 Reels kancası & kurgu paketi tamamlandı (T-104)",
+    "detail": "0-1.000 takipçi aşaması için 10 sahne sahne Reels şablonu ve açıklama/CTA paketi kaydedildi.",
+    "timestamp": "2026-11-24T02:40:00+03:00"
+  },
+  {
+    "id": "act-003",
+    "agent": "ceo",
+    "action": "3 iş kolu için departman görevleri atandı (T-104 .. T-108)",
+    "detail": "Coniiwear (Instagram/Shopier), Etsy POD T-Shirt ve BIST araştırma/takip iş kolları için 5 yeni görev panoya eklendi.",
+    "timestamp": "2026-11-24T02:35:00+03:00"
+  },
+  {
+    "id": "act-002",
+    "agent": "ceo",
+    "action": "Şirket profili ve yol haritası güncellendi (T-102)",
+    "detail": "Conii & Venture HQ profili oluşturuldu ve başlangıç yol haritası kaydedildi.",
+    "timestamp": "2026-11-24T02:35:00+03:00"
+  },
+  {
+    "id": "act-001",
+    "agent": "ceo",
+    "action": "Dijital Şirket OS kuruldu",
+    "detail": "CEO (Atlas) ve 5 departman ajanı (CTO, CMO, CSO, COO, CRO) devreye alındı. Başlangıç rehberi oluşturuldu.",
+    "timestamp": "2026-11-24T02:26:00+03:00"
+  }
+]
