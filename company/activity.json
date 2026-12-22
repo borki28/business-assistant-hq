@@ -1,5 +1,89 @@
 [
   {
+    "id": "act-1797980624497",
+    "agent": "pod-designer",
+    "action": "10 Görsellik Watermelon Mocks paketi üretildi (MP-20261223-020341-smoke_test)",
+    "detail": "Kapak: Pepper · Opaklık %88 · 8 renk",
+    "timestamp": "2026-12-23T02:03:44+03:00"
+  },
+  {
+    "id": "act-017",
+    "agent": "pod-gm",
+    "action": "Etsy POD danışmanlık arşivi (7 Zoom dersi + 94 dosya) analiz edildi ve yeni ana plan hazırlandı (T-116)",
+    "detail": "Furkan Demirel'in 7 derslik metodolojisi, 15 renkli Watermelon Mocks paketi ve panel/ajan yükseltme yol haritası kaydedildi.",
+    "timestamp": "2026-12-23T01:55:00+03:00"
+  },
+  {
+    "id": "act-1797972356824",
+    "agent": "pod-qa",
+    "action": "6 Ajanlı Zincir tamamlandı → Onay Bekliyor (AP-101 · QA 100/100)",
+    "detail": "Vintage Sourdough Bread Baker Shirt, Retro Sourdough Bread Baker Tee, Comfo · Net Kâr: $8.39",
+    "timestamp": "2026-12-22T23:45:56+03:00"
+  },
+  {
+    "id": "act-016",
+    "agent": "cto",
+    "action": "Etsy POD v2: 6 Ajanlı Zincir Üretim, @pod-qa Selim, Onay Kuyruğu & FounderOS UI devreye alındı (T-115)",
+    "detail": "5 kapılı USPTO/SEO/kâr QA motoru, tek tık sequential üretim hattı, Human-in-the-Loop onay kuyruğu ve modern glass/ambient UI yenilemesi yayında.",
+    "timestamp": "2026-12-22T23:45:00+03:00"
+  },
+  {
+    "id": "act-015",
+    "agent": "cto",
+    "action": "Gemini AI Motoru (Metin + Görsel + Vision) Etsy POD Stüdyosuna eklendi",
+    "detail": "google-genai SDK ile gemini-4-hydrogen (özgün slogan/SEO + rakip ekran görüntüsü analizi) ve gemini-nano-banana-2.1 (tişört görsel üretimi) panele bağlandı.",
+    "timestamp": "2026-12-17T20:28:00+03:00"
+  },
+  {
+    "id": "act-014",
+    "agent": "pod-gm",
+    "action": "Etsy POD 5/5 Ajan Sistemi ve 90 Günlük Ölçekleme Panosu tamamlandı",
+    "detail": "@pod-gm Kerem yönetim KPI şeridi, haftalık ekip toplantısı komutu ve 5x varyasyon çoğaltma SOP'si devreye alındı.",
+    "timestamp": "2026-12-17T20:24:00+03:00"
+  },
+  {
+    "id": "act-013",
+    "agent": "pod-ops",
+    "action": "Etsy POD Güvenli Açılış, Printify & Kâr Sistemi tamamlandı (T-112)",
+    "detail": "Ban önleme rehberi, Printify tedarikçi/kâr tablosu, psikolojik indirim etiketi hesaplayıcısı ve 4 hazır İngilizce mağaza/müşteri metni panele eklendi.",
+    "timestamp": "2026-12-17T20:21:00+03:00"
+  },
+  {
+    "id": "act-012",
+    "agent": "pod-seo",
+    "action": "Etsy POD SEO & Etsy Ads Sistemi (tek tık 140 krk + 13 etiket + CSV export) tamamlandı",
+    "detail": "Tasarım & SEO Stüdyosuna tek tık SEO paketi üretici, canlı 20 karakter/tekrar denetçisi, toplu CSV dışa aktarım ve 30 günlük Etsy Ads SOP'si eklendi.",
+    "timestamp": "2026-12-17T20:19:00+03:00"
+  },
+  {
+    "id": "act-011",
+    "agent": "pod-designer",
+    "action": "Etsy POD Tasarım & Mockup Sistemi (6 tarz prompt motoru + 10 görsel SOP) tamamlandı",
+    "detail": "Tasarım & SEO Stüdyosuna 6 kanıtlanmış tarz için tek tık DTG baskı prompt üretici ve 10 görsellik yüksek CTR mockup rehberi eklendi.",
+    "timestamp": "2026-12-17T20:16:00+03:00"
+  },
+  {
+    "id": "act-010",
+    "agent": "ceo",
+    "action": "3 İş Kolu Genel Müdürü ve Etsy POD Şirket Kadrosu kuruldu",
+    "detail": "@pod-gm (Kerem), @conii-gm (Defne), @bist-gm (Yaman) ile Etsy POD uzman ekibi (@pod-hunter Arda, @pod-designer Lina, @pod-seo Mert, @pod-ops Ece) devreye alındı.",
+    "timestamp": "2026-12-17T19:52:00+03:00"
+  },
+  {
+    "id": "act-009",
+    "agent": "cto",
+    "action": "Etsy POD Ürün Avcısı modülü yerel panele eklendi (T-114)",
+    "detail": "Ücretsiz canlı ABD long-tail keşif motoru (/api/etsy/discover), 100 puanlık outlier skorlayıcı ve 8 başlangıç T-shirt mikro-nişiyle Etsy POD Avcısı sekmesi devreye alındı.",
+    "timestamp": "2026-12-17T18:27:00+03:00"
+  },
+  {
+    "id": "act-008",
+    "agent": "ceo",
+    "action": "Etsy POD sıfırdan kurulum ana planı oluşturuldu (T-111)",
+    "detail": "eRank filtreleme + Etsy outlier doğrulama merkezli 5 fazlı T-Shirt POD yol haritası hazırlandı ve T-105, T-112, T-113, T-114 görevleri panoya işlendi.",
+    "timestamp": "2026-12-17T18:18:00+03:00"
+  },
+  {
     "id": "act-007",
     "agent": "coo",
     "action": "Coniiwear haftalık takvim & dönüşüm checklist'i tamamlandı (T-110)",

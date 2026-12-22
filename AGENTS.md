@@ -6,16 +6,33 @@ Bu çalışma alanı, kurucunun işlerini yönetmek ve hızlandırmak için kuru
 
 ## 1. Organizasyon Yapısı ve Ajan Kadrosu
 
-Şirkette 1 Yönetici (CEO) ve 5 Uzman Departman Ajanı bulunur:
+Şirket **Holding Üst Yönetimi + 3 İş Kolu Genel Müdürü + Etsy POD Uzman Kadrosu** yapısında çalışır:
 
+### İş Kolu Genel Müdürleri (GM)
+| Kısayol | İsim & Rol | İş Kolu | Skill |
+| :--- | :--- | :--- | :--- |
+| `@pod-gm` | **Kerem — Etsy POD Genel Müdürü** | Etsy POD Sistemi | `pod-gm` |
+| `@conii-gm` | **Defne — Coniiwear Genel Müdürü** | Coniiwear | `conii-gm` |
+| `@bist-gm` | **Yaman — Borsa (BIST) Genel Müdürü** | Borsa (BIST) | `bist-gm` |
+
+### Etsy POD Şirket Kadrosu (`@pod-gm` Kerem'e bağlı)
+| Kısayol | İsim & Rol | Uzmanlık | Skill |
+| :--- | :--- | :--- | :--- |
+| `@pod-hunter` | **Arda — Outlier & Mağaza Avcısı** | 0–6/6–12 ay, ≥1/gün mağaza & telif elemesi | `pod-hunter` |
+| `@pod-designer` | **Lina — Tasarım & Mockup Direktörü** | Model tarz formülü, 2x brief & mockup | `pod-designer` |
+| `@pod-seo` | **Mert — Etsy SEO & Listeleme Uzmanı** | 140 krk başlık, 13 etiket & Etsy Ads | `pod-seo` |
+| `@pod-ops` | **Ece — Printify, Fiyat & Kâr Uzmanı** | Hesap güvenliği, Printify & net kâr | `pod-ops` |
+| `@pod-qa` | **Selim — Kontrol & Kalite Denetçisi** | 5 kapılı telif/SEO/kâr QA & onay kuyruğu | `pod-qa` |
+
+### Holding Üst Yönetimi & Ortak Departmanlar
 | Kısayol | Rol | Departman | Skill | Çıktı Klasörü |
 | :--- | :--- | :--- | :--- | :--- |
-| `@ceo` | **CEO / Genel Müdür** | Yönetim & Orkestrasyon | `ceo-orchestrator` | `company/deliverables/operations/` |
-| `@cto` | **CTO / Teknik Lider** | Yazılım, Mimari & Otomasyon | `cto-engineering` | `company/deliverables/engineering/` |
-| `@cmo` | **CMO / Pazarlama Lideri** | İçerik, Pazarlama & Sosyal Medya | `cmo-marketing` | `company/deliverables/marketing/` |
-| `@cso` | **CSO / Satış & İş Geliştirme** | Müşteri İletişimi & Satış | `cso-sales` | `company/deliverables/sales/` |
-| `@coo` | **COO / Operasyon Lideri** | Proje Yönetimi & Görev Takibi | `coo-operations` | `company/deliverables/operations/` |
-| `@cro` | **CRO / Araştırma Lideri** | Araştırma, Analiz & Raporlama | `cro-research` | `company/deliverables/research/` |
+| `@ceo` | **CEO / Holding Genel Müdürü (Atlas)** | Yönetim & Orkestrasyon | `ceo-orchestrator` | `company/deliverables/operations/` |
+| `@cto` | **CTO / Teknik Lider (Kaan)** | Yazılım, Mimari & Otomasyon | `cto-engineering` | `company/deliverables/engineering/` |
+| `@cmo` | **CMO / Pazarlama Lideri (Selin)** | İçerik, Pazarlama & Sosyal Medya | `cmo-marketing` | `company/deliverables/marketing/` |
+| `@cso` | **CSO / Satış & İş Geliştirme (Emre)** | Müşteri İletişimi & Satış | `cso-sales` | `company/deliverables/sales/` |
+| `@coo` | **COO / Operasyon Lideri (Deniz)** | Proje Yönetimi & Görev Takibi | `coo-operations` | `company/deliverables/operations/` |
+| `@cro` | **CRO / Araştırma Lideri (Mira)** | Araştırma, Analiz & Raporlama | `cro-research` | `company/deliverables/research/` |
 
 ---
 

@@ -3,38 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BusinessASSITANT HQ — Dijital Şirket Kontrol Paneli</title>
+  <title>BusinessASSITANT HQ — Dijital Şirket OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar" aria-label="Ana menü">
+  <div class="app-shell hub-mode" id="app-shell">
+    <!-- Sidebar (Sadece bir iş kolu seçildiğinde o iş koluna özel görünür) -->
+    <aside class="sidebar" aria-label="İş kolu menüsü">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">HQ</div>
+        <div class="brand-logo" id="sidebar-brand-logo" aria-hidden="true">HQ</div>
         <div class="brand-meta">
-          <h1 id="company-name">BusinessASSITANT HQ</h1>
-          <p id="company-tagline">Dijital Şirket OS</p>
+          <h1 id="company-name">Conii &amp; Venture HQ</h1>
+          <p id="company-tagline">İş Kolu Çalışma Alanı</p>
         </div>
       </div>
 
-      <nav class="nav" role="tablist" aria-label="Bölümler">
-        <button class="nav-item active" data-view="overview" role="tab" aria-selected="true">
-          <span class="nav-dot"></span> Genel Bakış
-        </button>
-        <button class="nav-item" data-view="board" role="tab" aria-selected="false">
-          <span class="nav-dot"></span> Görev Panosu
-          <span class="nav-badge" id="badge-tasks">0</span>
-        </button>
-        <button class="nav-item" data-view="agents" role="tab" aria-selected="false">
-          <span class="nav-dot"></span> Ajan Kadrosu
-          <span class="nav-badge" id="badge-agents">6</span>
-        </button>
-        <button class="nav-item" data-view="deliverables" role="tab" aria-selected="false">
-          <span class="nav-dot"></span> Çıktılar & Hafıza
-          <span class="nav-badge" id="badge-deliverables">0</span>
-        </button>
-      </nav>
+      <button type="button" class="btn btn-secondary btn-sm back-to-hub-btn" id="btn-back-hub">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>İş Kollarına Dön</span>
+      </button>
+
+      <nav class="nav" id="venture-nav" role="tablist" aria-label="Bölümler"></nav>
 
       <div class="sidebar-footer">
         <div class="sync-pill" id="sync-status" title="Antigravity dosyalarıyla otomatik senkronizasyon">
@@ -42,7 +34,7 @@
           <span>Canlı Senkron</span>
         </div>
         <div class="footer-actions">
-          <button class="btn btn-ghost btn-sm" id="btn-open-profile" type="button">Şirket Profili</button>
+          <button class="btn btn-ghost btn-sm" id="btn-open-profile" type="button">Profil</button>
           <button class="btn btn-ghost btn-sm" id="btn-toggle-theme" type="button" aria-label="Tema değiştir">Tema</button>
         </div>
       </div>
@@ -51,18 +43,349 @@
     <!-- Main Content -->
     <main class="main">
       <header class="topbar">
-        <div>
-          <h2 id="view-title">Genel Bakış</h2>
-          <p class="subtitle" id="view-subtitle">Şirket özeti, aktif öncelikler ve canlı ajan akışı</p>
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn hidden" id="btn-toggle-sidebar" type="button" title="Sol menüyü aç / kapat" aria-label="Sol menüyü aç veya kapat">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+          <div>
+            <h2 id="view-title">İş Kolları</h2>
+            <p class="subtitle" id="view-subtitle">Çalışmak istediğin iş kolunu seç — sadece o işin ekranı ve ekibi açılsın</p>
+          </div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-secondary" id="btn-refresh" type="button">Yenile</button>
-          <button class="btn btn-primary" id="btn-new-task" type="button">+ Yeni Görev</button>
+          <button class="approval-alert-pill hidden" id="btn-topbar-approvals" type="button" title="Kurucu onayı bekleyen Etsy POD paketlerini aç">
+            <span class="approval-dot"></span>
+            <span id="topbar-approvals-text">Onay Bekleyen: 0</span>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-hub-theme" type="button" title="Tema değiştir">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Tema</span>
+          </button>
+          <button class="btn btn-secondary btn-sm hidden" id="btn-refresh" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span>Yenile</span>
+          </button>
+          <button class="btn btn-primary btn-sm hidden" id="btn-new-task" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Yeni Görev</span>
+          </button>
         </div>
       </header>
 
+      <!-- Etsy POD: 5 Ajanlık Görsel Üretim Hattı (Sadece Etsy POD içindeyken görünür) -->
+      <div id="etsy-agent-pipeline" class="agent-pipeline hidden" aria-label="Etsy POD Ajan Üretim Hattı"></div>
+
+      <!-- VIEW: Hub (Control AI Spatial Constellation + Toggleable Bento) -->
+      <section class="view active" id="view-hub">
+        <!-- Spatial Constellation Stage (Default) -->
+        <div class="cai-stage" id="cai-stage">
+          <!-- Top Floating Glass HUD -->
+          <header class="cai-topbar">
+            <div class="cai-brand">
+              <button type="button" class="cai-icon-btn" id="cai-btn-bento-quick" title="Liste / Bento görünümüne geç" aria-label="Liste görünümü">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+              </button>
+              <div class="cai-emblem" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="26" height="26">
+                  <path d="M14 2v8M14 18v8M2 14h8M18 14h8" stroke="#E2C185" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="14" cy="14" r="3.2" fill="#E2C185"/>
+                  <circle cx="14" cy="14" r="7.5" fill="none" stroke="rgba(226,193,133,0.45)" stroke-width="1" stroke-dasharray="2 2"/>
+                </svg>
+              </div>
+              <div class="cai-brand-text">
+                <strong>Control HQ</strong>
+                <span>Dijital Şirket OS</span>
+              </div>
+            </div>
+
+            <div class="cai-toolbar-center">
+              <div class="cai-tool-group" role="group" aria-label="Görünüm Modu">
+                <button type="button" class="cai-tool-btn active" id="cai-mode-graph" title="Takımyıldız Grafiği">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.5 6.5 7.5M14.5 10.5l3-3M9.5 13.5l-3 3M14.5 13.5l3 3"/></svg>
+                </button>
+                <button type="button" class="cai-tool-btn" id="cai-mode-bento" title="Bento Kart Görünümü">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                </button>
+              </div>
+              <div class="cai-tool-group" role="group" aria-label="Yakınlaştırma">
+                <button type="button" class="cai-tool-btn" id="cai-zoom-in" title="Yakınlaştır">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+                <button type="button" class="cai-tool-btn" id="cai-zoom-out" title="Uzaklaştır">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                </button>
+              </div>
+              <div class="cai-tool-group" role="group" aria-label="Odak Filtresi">
+                <button type="button" class="cai-tool-btn" id="cai-focus-etsy" title="Etsy POD Ağına Odaklan">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                  <span class="cai-count-badge" id="cai-badge-approvals">1</span>
+                </button>
+                <button type="button" class="cai-tool-btn" id="cai-zoom-reset" title="Görünümü Sıfırla">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cai-topbar-right">
+              <button type="button" class="cai-pill-btn" id="cai-btn-new-chain">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Yeni Ürün Zinciri</span>
+              </button>
+              <button type="button" class="cai-icon-btn" id="cai-btn-theme" title="Tema değiştir" aria-label="Tema değiştir">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </button>
+              <button type="button" class="cai-avatar-pill" id="cai-btn-approvals-top" title="Onay kuyruğunu aç">
+                <span class="cai-avatar-dot">HQ</span>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Left-Edge Telemetry Timeline Rail -->
+          <aside class="cai-timeline-rail" aria-label="Hızlı İş Kolu ve Faz Rayı">
+            <svg class="cai-sparkline" viewBox="0 0 24 440" preserveAspectRatio="none" aria-hidden="true">
+              <polyline fill="none" stroke="rgba(226,193,133,0.32)" stroke-width="1" points="0,0 4,18 2,36 10,54 3,72 8,90 14,108 5,126 12,144 4,162 19,180 7,198 15,216 22,232 9,252 14,270 5,288 11,306 3,324 12,342 6,360 15,378 4,396 9,414 2,440" />
+            </svg>
+            <div class="cai-rail-items">
+              <button type="button" class="cai-rail-year" data-cai-filter="all">2025</button>
+              <button type="button" class="cai-rail-year" data-cai-filter="coniiwear">CW</button>
+              <button type="button" class="cai-rail-year" data-cai-filter="bist">BIST</button>
+              <button type="button" class="cai-rail-year active" data-cai-filter="etsy">ETSY</button>
+              <button type="button" class="cai-rail-year" data-cai-open="etsy-approvals">QA</button>
+              <button type="button" class="cai-rail-year" data-cai-open="etsy-studio">SEO</button>
+              <button type="button" class="cai-rail-year" data-cai-open="etsy-ops">OPS</button>
+            </div>
+          </aside>
+
+          <!-- Interactive Constellation SVG Canvas -->
+          <div class="cai-canvas-wrap" id="cai-canvas-wrap">
+            <svg id="cai-constellation-svg" class="cai-svg" viewBox="0 0 1200 700" role="img" aria-label="BusinessASSITANT HQ Etkileşimli Şirket Takımyıldızı"></svg>
+            <div class="cai-hover-tooltip hidden" id="cai-tooltip"></div>
+          </div>
+
+          <!-- Bottom-Left Floating LEGEND Smoked-Glass Card -->
+          <div class="cai-legend-card">
+            <div class="cai-legend-title">LEGEND</div>
+            <ul class="cai-legend-list">
+              <li><span class="leg-orb leg-gold"></span><span class="leg-count">1</span><span>Holding Core</span></li>
+              <li><span class="leg-orb leg-rose"></span><span class="leg-count">3</span><span>İş Kolu</span></li>
+              <li><span class="leg-orb leg-lavender"></span><span class="leg-count">4</span><span>Araştırma &amp; Tasarım</span></li>
+              <li><span class="leg-orb leg-teal"></span><span class="leg-count">4</span><span>SEO, Ops &amp; Teknik</span></li>
+              <li><span class="leg-orb leg-amber"></span><span class="leg-count">4</span><span>Yönetim &amp; QA</span></li>
+            </ul>
+            <div class="cai-legend-divider"></div>
+            <div class="cai-legend-stat">
+              <span>QA Puanı</span>
+              <strong id="cai-leg-qa">100%</strong>
+            </div>
+            <div class="cai-legend-stat">
+              <span>Görevler</span>
+              <strong id="cai-leg-done">71%</strong>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Floating AI & KPI Command Dock -->
+          <div class="cai-ai-dock">
+            <div class="cai-dock-kpis">
+              <button type="button" class="cai-dock-kpi" id="cai-dock-ap-btn" title="Onay kuyruğuna git">
+                <span>Onay Bekleyen</span>
+                <strong><em id="cai-kpi-pending">0</em> <small>adet</small></strong>
+              </button>
+              <div class="cai-dock-kpi">
+                <span>Aktif Ajan</span>
+                <strong><em id="cai-kpi-agents">14</em> <small>uzman</small></strong>
+              </div>
+              <div class="cai-dock-kpi">
+                <span>Tamamlanan</span>
+                <strong><em id="cai-kpi-done">0</em> <small>görev</small></strong>
+              </div>
+              <div class="cai-dock-kpi">
+                <span>QA Ort.</span>
+                <strong><em id="cai-kpi-qa">100</em> <small>%</small></strong>
+              </div>
+            </div>
+
+            <form class="cai-ai-input-wrap" id="cai-ai-form">
+              <input type="text" id="cai-ai-input" placeholder="Etsy POD niş gir ve 6 ajanlı zinciri başlat... (örn: retro cat coffee)" autocomplete="off" />
+              <button type="submit" class="cai-ai-send" id="cai-ai-send" title="6 Ajanlı Zinciri Başlat" aria-label="Gönder">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+
+            <div class="cai-dock-footer">
+              <button type="button" class="cai-dock-chip" id="cai-dock-agent-chip">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                <span>@pod-gm Kerem</span>
+              </button>
+              <span class="cai-dock-chip muted-chip" id="cai-dock-plus">+6 ajan</span>
+              <button type="button" class="cai-dock-chip cai-dock-ri" id="cai-dock-qa-btn">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>QA Onay Kuyruğu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Bento Grid Mode (toggled from top toolbar) -->
+        <div class="hub-bento-wrapper hidden" id="hub-bento-wrapper">
+        <div class="hub-hero">
+          <div class="hub-hero-copy">
+            <span class="hub-kicker"><span class="pulse-dot"></span> Conii &amp; Venture HQ · v2.0</span>
+            <h3>Tek Komuta Merkezinden 3 İş Kolunu Yönet</h3>
+            <p class="muted">İzole ajan kadroları, doğrulanmış onay kuyruğu ve ortak şirket hafızası.</p>
+          </div>
+          <div class="hub-hero-metrics">
+            <button type="button" class="hub-metric-tile hub-metric-clickable" id="hub-back-constellation-btn" title="Takımyıldız görünümüne dön">
+              <span>Görünüm</span>
+              <strong>Grafik ↗</strong>
+            </button>
+            <div class="hub-metric-tile">
+              <span>Aktif Ajan</span>
+              <strong id="hub-kpi-agents">14</strong>
+            </div>
+            <button type="button" class="hub-metric-tile hub-metric-clickable" id="hub-kpi-approvals-btn" title="Onay kuyruğuna git">
+              <span>Onay Bekleyen</span>
+              <strong class="accent-amber" id="hub-kpi-approvals">0</strong>
+            </button>
+            <div class="hub-metric-tile">
+              <span>Tamamlanan</span>
+              <strong class="accent-green" id="hub-kpi-done">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-hub-grid">
+          <button type="button" class="venture-card bento-span-7 bento-featured" data-open-venture="etsy" data-accent="orange">
+            <div class="venture-card-top">
+              <div class="venture-icon-wrap">
+                <span class="venture-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+                <span class="venture-code">POD · AKTİF ODAK</span>
+              </div>
+              <span class="venture-badge">5 Uzman + 1 GM</span>
+            </div>
+            <div class="venture-body">
+              <h3>Etsy POD Sistemi</h3>
+              <p>Global T-Shirt Print-on-Demand hattı: 0–12 ay hızlı satan mağaza tarama, DTG tasarım, 140 krk SEO, 5 kapılı QA ve Kurucu onay kuyruğu.</p>
+            </div>
+            <div class="venture-agent-pills" aria-hidden="true">
+              <span>Arda · Hunter</span>
+              <span>Lina · Design</span>
+              <span>Mert · SEO</span>
+              <span>Ece · Ops</span>
+              <span>Selim · QA</span>
+              <span>Kerem · GM</span>
+            </div>
+            <div class="venture-gm-box" id="hub-gm-etsy"></div>
+            <div class="venture-footer">
+              <span class="muted" id="hub-etsy-stat">0 taranmış sayfa</span>
+              <span class="venture-cta">Sisteme Gir <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="venture-card bento-span-5" data-open-venture="coniiwear" data-accent="green">
+            <div class="venture-card-top">
+              <div class="venture-icon-wrap">
+                <span class="venture-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </span>
+                <span class="venture-code">CW</span>
+              </div>
+              <span class="venture-badge">1 GM</span>
+            </div>
+            <div class="venture-body">
+              <h3>Coniiwear</h3>
+              <p>Instagram Reels video kurguları, DM satış akışı, Shopier dönüşüm optimizasyonu ve haftalık içerik operasyonu.</p>
+            </div>
+            <div class="venture-gm-box" id="hub-gm-coniiwear"></div>
+            <div class="venture-footer">
+              <span class="muted" id="hub-coniiwear-stat">0 görev</span>
+              <span class="venture-cta">Sisteme Gir <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </div>
+          </button>
+
+          <button type="button" class="venture-card bento-span-5" data-open-venture="bist" data-accent="amber">
+            <div class="venture-card-top">
+              <div class="venture-icon-wrap">
+                <span class="venture-icon">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </span>
+                <span class="venture-code">BIST</span>
+              </div>
+              <span class="venture-badge">1 GM</span>
+            </div>
+            <div class="venture-body">
+              <h3>Borsa (BIST)</h3>
+              <p>Türkiye Borsası şirket ve sektör araştırmaları, dönemlik bilanço özetleri ve portföy takip disiplini (YTD).</p>
+            </div>
+            <div class="venture-gm-box" id="hub-gm-bist"></div>
+            <div class="venture-footer">
+              <span class="muted" id="hub-bist-stat">0 görev</span>
+              <span class="venture-cta">Sisteme Gir <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </div>
+          </button>
+
+          <div class="panel bento-span-7 hub-pulse-card">
+            <div class="panel-header">
+              <div>
+                <h3>Canlı Sistem Akışı</h3>
+                <p class="muted" style="margin:2px 0 0">Ajanların son ürettiği çıktılar ve onay kayıtları</p>
+              </div>
+              <span class="venture-badge">Canlı</span>
+            </div>
+            <ul class="hub-activity-feed" id="hub-activity-feed">
+              <li class="skeleton-row"></li>
+              <li class="skeleton-row"></li>
+              <li class="skeleton-row"></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Coniiwear Workspace -->
+      <section class="view" id="view-coniiwear">
+        <div class="venture-workspace-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Coniiwear Görevleri</h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-venture="board">Tüm Pano →</button>
+            </div>
+            <div class="simple-list" id="coniiwear-tasks-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Coniiwear Çıktıları &amp; Rehberler</h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-venture="deliverables">Belgeler →</button>
+            </div>
+            <div class="simple-list" id="coniiwear-docs-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: BIST Workspace -->
+      <section class="view" id="view-bist">
+        <div class="venture-workspace-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Borsa (BIST) Görevleri</h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-venture="board">Tüm Pano →</button>
+            </div>
+            <div class="simple-list" id="bist-tasks-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Araştırma &amp; Portföy Çıktıları</h3>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-venture="deliverables">Belgeler →</button>
+            </div>
+            <div class="simple-list" id="bist-docs-list"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- VIEW: Overview -->
-      <section class="view active" id="view-overview">
+      <section class="view" id="view-overview">
         <div class="kpi-grid">
           <article class="kpi-card">
             <span class="kpi-label">Toplam Görev</span>
@@ -105,6 +428,615 @@
             </div>
             <ul class="activity-list" id="activity-list"></ul>
           </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Etsy POD Hunter -->
+      <section class="view" id="view-etsy">
+        <!-- Otomatik Filtreli Konsept & Niş Öneri Motoru (7 Ders Metodu) -->
+        <div class="panel concept-recommender-panel" style="margin-bottom:16px">
+          <div class="panel-header" style="margin-bottom:10px">
+            <div>
+              <h3>Otomatik Konsept &amp; Niş Öneri Motoru (7 Ders Filtreli · @pod-hunter Arda)</h3>
+              <p class="muted" style="margin:2px 0 0">Konsepti sen seçme — danışmanlık filtrelerini (Rekabet &lt;10k, ≥1 satış/gün, Telif Kalkanı) uygula, sistem önüne kanıtlanmış konsept ve 2–3 kelimelik kazanan nişleri çıkarsın.</p>
+            </div>
+            <span class="venture-badge" id="concept-count-badge">Öneriler Hazır</span>
+          </div>
+          <div class="concept-filter-bar">
+            <label class="field" style="min-width:165px">
+              <span>Telif / IP Filtresi</span>
+              <select id="cf-ip-mode">
+                <option value="zero_risk" selected>Sıfır Telif (Evergreen · Önerilen)</option>
+                <option value="all">Tümü (Evergreen + Kontrollü)</option>
+                <option value="controlled">Kontrollü Pop-Kültür (Yüksek Hız)</option>
+              </select>
+            </label>
+            <label class="field" style="min-width:140px">
+              <span>Max Etsy Rekabeti</span>
+              <select id="cf-max-comp">
+                <option value="10000" selected>&lt; 10.000 (İdeal)</option>
+                <option value="20000">&lt; 20.000 (Esnek)</option>
+                <option value="50000">Tümü</option>
+              </select>
+            </label>
+            <label class="field" style="min-width:130px">
+              <span>Min Satış Hızı</span>
+              <select id="cf-min-daily">
+                <option value="1.0" selected>≥ 1 satış / gün</option>
+                <option value="2.0">≥ 2 satış / gün</option>
+                <option value="2.5">≥ 2.5 satış / gün</option>
+              </select>
+            </label>
+            <label class="field" style="min-width:170px">
+              <span>Tasarım Tarzı</span>
+              <select id="cf-style">
+                <option value="all" selected>Tüm Tarzlar</option>
+                <option value="Vintage">Vintage / Retro Distressed</option>
+                <option value="Botanical">Botanical / Line Art</option>
+                <option value="90s Bootleg">90s Bootleg / Graphic</option>
+                <option value="Groovy">Groovy / Pastel</option>
+                <option value="Minimalist">Minimalist Tipografi</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-run-concept-filter" style="align-self:flex-end;height:38px">Filtrele &amp; Öner</button>
+          </div>
+          <div id="concept-cards-grid" class="concept-cards-grid"></div>
+        </div>
+
+        <!-- Kompakt Tarama & Filtre Üst Barı -->
+        <div class="panel etsy-discover-panel">
+          <div class="panel-header" style="margin-bottom:10px">
+            <div>
+              <h3>Taranan Etsy Sayfaları (Hızlı Satan Genç Mağazalar)</h3>
+              <p class="muted" style="margin:2px 0 0">Sayfa adına tıkla → altında <strong>en çok satan ürünü ve istatistikleri</strong> kayarak açılsın. Sağdaki <strong>Etsy ↗</strong> butonu doğrudan mağazaya gider.</p>
+            </div>
+            <div class="discover-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-open-erank" title="eRank CSV indir veya tabloyu kopyala-yapıştır ile otomatik filtreleyip aktar">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>eRank İçe Aktar</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-etsy-api-cfg" title="Resmi Etsy Open API v3 anahtarını bağla (tek tıkla 50+ canlı mağaza)">Etsy API (50+)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-shops" title="Sıradaki farklı mağazaları öne getir">Farklı Sayfalar</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-discover" title="Yeni satış bandı ve sayfa turu tara">Yeni Tur Tara</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-new-shop">+ Sayfa Ekle</button>
+            </div>
+          </div>
+
+          <form id="etsy-discover-form" class="discover-bar">
+            <select id="etsy-style-select" class="style-select" aria-label="Hedef Tasarım Tarzı">
+              <option value="all">Tüm Tarzlar</option>
+              <option value="vintage" selected>Vintage / Retro Distressed</option>
+              <option value="minimalist">Minimalist Tipografi</option>
+              <option value="bootleg">90s Bootleg / Graphic</option>
+              <option value="collegiate">Collegiate / Varsity</option>
+              <option value="botanical">Botanical / Line Art</option>
+              <option value="groovy">Groovy / Pastel</option>
+            </select>
+            <input type="text" id="etsy-seed-input" placeholder="Niş veya kelime ara... örn: sourdough, vintage, dog, faith, retro" required />
+            <button type="submit" class="btn btn-primary" id="btn-etsy-discover">Tara</button>
+          </form>
+
+          <div class="filter-bar" id="shop-filters" style="margin-top:12px;margin-bottom:0">
+            <button type="button" class="filter-pill active" data-shop-filter="active">Geçerler (≥1/gün)</button>
+            <button type="button" class="filter-pill" data-shop-filter="ALTIN MODEL">ALTIN MODEL (78+)</button>
+            <button type="button" class="filter-pill" data-shop-filter="rejected">Kara Liste</button>
+            <select id="shop-filter-style" class="style-select" style="padding:5px 10px;min-width:170px;font-size:12px" aria-label="Mağaza Tarz Filtresi">
+              <option value="all">Tüm Tarzlar</option>
+              <option value="Vintage / Retro Distressed">Vintage / Retro Distressed</option>
+              <option value="Minimalist Tipografi">Minimalist Tipografi</option>
+              <option value="Groovy / Pastel">Groovy / Pastel</option>
+              <option value="Collegiate / Varsity">Collegiate / Varsity</option>
+              <option value="Botanical / Line Art">Botanical / Line Art</option>
+              <option value="90s Bootleg / Graphic">90s Bootleg / Graphic</option>
+            </select>
+            <select id="shop-filter-daily" class="style-select" style="padding:5px 10px;min-width:150px;font-size:12px" aria-label="Minimum Günlük Satış">
+              <option value="1" selected>Min 1 tişört / gün</option>
+              <option value="3">Min 3 tişört / gün</option>
+              <option value="5">Min 5 tişört / gün</option>
+              <option value="10">Min 10 tişört / gün</option>
+              <option value="0">Tüm Hızlar</option>
+            </select>
+            <select id="shop-filter-age" class="style-select" style="padding:5px 10px;min-width:175px;font-size:12px" aria-label="Mağaza Yaşı Aralığı">
+              <option value="0_6">0–6 Ay (6 ay ve aşağısı)</option>
+              <option value="6_12">6–12 Ay (6 ay üstü, maks 1 yıl)</option>
+              <option value="0_12">0–12 Ay (Maks 1 yıl)</option>
+              <option value="0_24" selected>≤ 24 Ay (2024–2026)</option>
+              <option value="all">Tüm Yaşlar</option>
+            </select>
+          </div>
+
+          <div id="etsy-discover-status" class="muted" style="margin-top:8px"></div>
+          <div id="etsy-shop-hunter-box" class="shop-hunter-box hidden"></div>
+
+          <!-- ANA LİSTE: Sadece Taranan Sayfalar (Kayan Menülü Akordeon) -->
+          <div id="etsy-shops-accordion" class="shop-accordion-list"></div>
+        </div>
+
+        <!-- İkincil Araçlar: İstenirse Açılır -->
+        <details class="panel collapsible-panel" style="margin-top:16px">
+          <summary class="collapsible-summary">
+            <span>Canlı Long-Tail Kelime Önerileri &amp; Hızlı Tarama Çipleri</span>
+            <span class="muted">Açmak için tıkla</span>
+          </summary>
+          <div style="margin-top:12px">
+            <div class="seed-chips" id="etsy-seed-chips">
+              <span class="muted">Hızlı tarama:</span>
+              <button type="button" class="mini-btn" data-seed="sourdough">sourdough</button>
+              <button type="button" class="mini-btn" data-seed="backyard chicken">backyard chicken</button>
+              <button type="button" class="mini-btn" data-seed="reactive dog">reactive dog</button>
+              <button type="button" class="mini-btn" data-seed="lineman wife">lineman wife</button>
+              <button type="button" class="mini-btn" data-seed="audiobook">audiobook</button>
+              <button type="button" class="mini-btn" data-seed="mushroom foraging">mushroom foraging</button>
+            </div>
+            <div id="etsy-discover-results" class="discover-results hidden"></div>
+          </div>
+        </details>
+
+        <details class="panel collapsible-panel" style="margin-top:14px">
+          <summary class="collapsible-summary">
+            <span>Outlier Ürün Doğrulama Havuzu (<span id="etsy-kpi-total">0</span> aday · <span id="etsy-kpi-winners">0</span> hemen üret)</span>
+            <span class="muted">Açmak için tıkla</span>
+          </summary>
+          <div style="margin-top:14px">
+            <div class="panel-header">
+              <div class="filter-bar" id="etsy-filters" style="margin:0">
+                <button type="button" class="filter-pill active" data-etsy-filter="all">Tümü</button>
+                <button type="button" class="filter-pill" data-etsy-filter="HEMEN ÜRET">HEMEN ÜRET</button>
+                <button type="button" class="filter-pill" data-etsy-filter="TEST ET">TEST ET</button>
+                <button type="button" class="filter-pill" data-etsy-filter="DOĞRULA">Doğrulama</button>
+                <button type="button" class="filter-pill" data-etsy-filter="PAS GEÇ">Pas Geç</button>
+              </div>
+              <div class="discover-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-candidates">↻ Yenile</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-new-etsy">+ Ürün Adayı</button>
+              </div>
+            </div>
+            <span class="hidden" id="etsy-kpi-verify">0</span>
+            <span class="hidden" id="etsy-kpi-active">0</span>
+            <div class="table-wrap">
+              <table class="etsy-table">
+                <thead>
+                  <tr>
+                    <th>Skor / Karar</th>
+                    <th>Niş &amp; Tasarım Açısı</th>
+                    <th>Rekabet &amp; Hız</th>
+                    <th>Hızlı Doğrulama</th>
+                    <th>Aksiyon</th>
+                  </tr>
+                </thead>
+                <tbody id="etsy-candidates-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- VIEW: Etsy Studio (Tasarım & 13 Etiket SEO — @pod-designer + @pod-seo) -->
+      <section class="view" id="view-etsy-studio">
+        <div class="venture-workspace-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Tasarım Prompt &amp; Etsy SEO Paketi</h3>
+                <p class="muted" style="margin:2px 0 0">140 karakter başlık, 13 etiket (≤20 karakter) ve AI görsel prompt'unu tek yerden hazırla.</p>
+              </div>
+              <div class="discover-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gemini-api-cfg" title="Gemini AI anahtarını bağla (metin, görsel ve rakip ekran görüntüsü analizi)">⚙ Gemini AI</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-ai-full-pack" title="Gemini AI ile özgün slogan, 140 krk başlık, 13 etiket ve tasarım prompt'u üret">✨ AI Tam Paket</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-mert-seo-gen" title="Şablon ile hızlı 140 krk başlık ve 13 etiket doldur">⚡ Hızlı Şablon</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-studio-reset">Temizle</button>
+              </div>
+            </div>
+            <form id="studio-form" style="display:flex;flex-direction:column;gap:12px">
+              <input type="hidden" id="studio-id" />
+              <div class="field-row">
+                <label class="field">
+                  <span>Niş / Konu</span>
+                  <input type="text" id="studio-niche" placeholder="Örn: Sourdough Baker" />
+                </label>
+                <label class="field">
+                  <span>Blank &amp; Kalıp</span>
+                  <select id="studio-blank">
+                    <option value="Comfort Colors 1717">Comfort Colors 1717</option>
+                    <option value="Bella+Canvas 3001">Bella+Canvas 3001</option>
+                    <option value="Gildan 18000 Sweatshirt">Gildan 18000 Sweatshirt</option>
+                  </select>
+                </label>
+                <label class="field" style="max-width:120px">
+                  <span>Fiyat ($)</span>
+                  <input type="number" id="studio-price" step="0.01" value="29.99" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span style="display:flex;justify-content:space-between">
+                  <span>Etsy Başlığı * (İlk 40 karakter mobil görünüm için kritik)</span>
+                  <strong id="studio-title-count">0 / 140</strong>
+                </span>
+                <input type="text" id="studio-title" maxlength="140" required placeholder="Örn: Vintage Sourdough Baker Shirt, Comfort Colors 1717 Retro Bread Making Tee..." />
+              </label>
+
+              <label class="field">
+                <span style="display:flex;justify-content:space-between">
+                  <span>13 Etsy Etiketi (virgülle ayır · her biri max 20 karakter)</span>
+                  <strong id="studio-tags-count">0 / 13 etiket</strong>
+                </span>
+                <textarea id="studio-tags" rows="2" placeholder="sourdough shirt, retro baker tee, comfort colors 1717, bread making gift, ..."></textarea>
+              </label>
+              <div id="studio-tags-preview" class="seed-chips" style="margin-top:0"></div>
+              <div id="mert-seo-audit" class="muted" style="font-size:12px"></div>
+
+              <label class="field">
+                <span style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                  <span>Tasarım Brief &amp; AI Görsel Prompt'u (@pod-designer Lina)</span>
+                  <span class="muted" style="font-weight:400">Tarz seç → baskıya hazır prompt otomatik dolsun:</span>
+                </span>
+                <div class="seed-chips" id="lina-style-prompts" style="margin:2px 0 4px">
+                  <button type="button" class="mini-btn" data-prompt-style="vintage">Vintage Distressed</button>
+                  <button type="button" class="mini-btn" data-prompt-style="minimalist">Minimalist Tipografi</button>
+                  <button type="button" class="mini-btn" data-prompt-style="botanical">Botanical Line Art</button>
+                  <button type="button" class="mini-btn" data-prompt-style="collegiate">Collegiate Varsity</button>
+                  <button type="button" class="mini-btn" data-prompt-style="groovy">Groovy Pastel</button>
+                  <button type="button" class="mini-btn" data-prompt-style="bootleg">90s Bootleg</button>
+                </div>
+                <textarea id="studio-prompt" rows="3" placeholder="Niş/Konu alanını doldurup yukarıdan bir tarz seç veya kendi prompt'unu yaz..."></textarea>
+                <div class="discover-actions" style="margin-top:6px">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-ai-gen-image">🎨 AI Tasarım Görseli Üret (Nano Banana 2.1)</button>
+                  <span class="muted" id="ai-img-status" style="align-self:center"></span>
+                </div>
+                <div id="ai-img-preview-box" class="hidden" style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev);text-align:center">
+                  <img id="ai-img-preview" alt="Üretilen tişört tasarımı" style="max-width:100%;max-height:320px;border-radius:8px;display:block;margin:0 auto 8px" />
+                  <a id="ai-img-download" class="btn btn-primary btn-sm" download>⬇ PNG İndir</a>
+                </div>
+              </label>
+
+              <label class="field">
+                <span>Ürün Açıklaması (@pod-seo Mert)</span>
+                <textarea id="studio-desc" rows="3" placeholder="İlk 2 cümlede ana anahtar kelimeler, ardından kumaş/kalıp ve bakım bilgisi..."></textarea>
+              </label>
+
+              <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button type="submit" class="btn btn-primary">Ürün Paketini Kaydet</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Kayıtlı Ürün Paketleri (<span id="studio-list-count">0</span>)</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-listings-csv" title="Tüm kayıtlı ürünleri CSV olarak indir">⬇ CSV İndir</button>
+            </div>
+            <div id="studio-listings-list" class="simple-list"></div>
+
+            <details class="collapsible-panel" style="margin-top:16px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev)">
+              <summary class="collapsible-summary">
+                <span>👁 Rakip Mağaza / Ürün Ekran Görüntüsü Analizi (Vision AI)</span>
+                <span class="muted">Aç</span>
+              </summary>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+                <p class="muted" style="margin:0">Beğendiğin bir Etsy mağazasının veya en çok satan tişörtün ekran görüntüsünü yükle → AI font, renk paleti, tarz tutarlılığı ve aynı tarzda telifsiz 5 yeni fikir çıkarsın.</p>
+                <input type="file" id="ai-comp-file" accept="image/*" />
+                <input type="text" id="ai-comp-note" placeholder="Opsiyonel not (örn: Bu tarzda kedi nişine uyarla)" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:13px" />
+                <button type="button" class="btn btn-primary btn-sm" id="btn-ai-analyze-comp" style="width:fit-content">Görseli Analiz Et (Gemini 4)</button>
+                <div id="ai-comp-result" class="markdown-body" style="max-height:340px;font-size:13px"></div>
+              </div>
+            </details>
+
+            <details class="collapsible-panel" style="margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev)" open>
+              <summary class="collapsible-summary">
+                <span>👕 Otomatik 10 Görsellik Watermelon Mocks Motoru (Comfort Colors 1717 · 15 Renk)</span>
+                <span class="muted">Hazır</span>
+              </summary>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+                <p class="muted" style="margin:0;font-size:12.5px">Şeffaf PNG tasarımını yükle (veya yukarıda AI ile ürettiğin görseli kullan) → sistem otomatik olarak <strong>yakadan 3–4 cm aşağıya</strong> ve <strong>%88 opaklık</strong> gerçekçiliğiyle 8 renge giydirsin + yüzsüz <strong>Kapak Thumbnail</strong> + <strong>Size &amp; Color Chart</strong> (10 görsel + ZIP) üretsin.</p>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Tasarım PNG Yükle</span>
+                    <input type="file" id="wm-design-file" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                  <label class="field" style="max-width:160px">
+                    <span>Kapak Rengi (Thumbnail)</span>
+                    <select id="wm-cover-color">
+                      <option value="Pepper" selected>Pepper (★ #1)</option>
+                      <option value="Ivory">Ivory</option>
+                      <option value="Black">Black</option>
+                      <option value="Moss">Moss</option>
+                      <option value="Espresso">Espresso</option>
+                      <option value="Blossom">Blossom</option>
+                      <option value="Navy">Navy</option>
+                      <option value="Bay">Bay</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Opaklık Gerçekçilik: <strong id="wm-opacity-val">88%</strong></span>
+                    <input type="range" id="wm-opacity" min="75" max="98" value="88" />
+                  </label>
+                  <label class="field">
+                    <span>Yaka Mesafesi: <strong id="wm-collar-val">21.5%</strong></span>
+                    <input type="range" id="wm-collar" min="17" max="28" step="0.5" value="21.5" />
+                  </label>
+                  <label class="field">
+                    <span>Baskı Genişliği: <strong id="wm-scale-val">34%</strong></span>
+                    <input type="range" id="wm-scale" min="24" max="42" value="34" />
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted)">
+                    <input type="checkbox" id="wm-remove-bg" checked /> Beyaz arka planı otomatik temizle
+                  </label>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-generate-wm-pack">⚡ 10 Görsel Paketi Üret (ZIP)</button>
+                </div>
+                <div id="wm-pack-status" class="muted" style="font-size:12.5px"></div>
+                <div id="wm-pack-result" class="wm-pack-grid hidden"></div>
+              </div>
+            </details>
+
+            <details class="collapsible-panel" style="margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev)">
+              <summary class="collapsible-summary">
+                <span>@pod-designer Lina — 10 Görsellik Mockup &amp; Renk Rehberi</span>
+                <span class="muted">Aç</span>
+              </summary>
+              <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted);display:flex;flex-direction:column;gap:6px">
+                <div><strong>DTG Teknik:</strong> 4500×5400px · 300 DPI · Şeffaf PNG · Yarı saydam glow yok (halftone/distressed kullan).</div>
+                <div><strong>En İyi Comfort Colors 1717 Renkleri:</strong> Pepper (Warm Cream mürekkep), Ivory (Espresso mürekkep), Moss (Cream), Butter &amp; Crunchberry.</div>
+                <div><strong>10 Slot Sırası:</strong> 1) Doğal ışıklı lifestyle kapak (CTR) → 2) Yakın baskı detayı → 3) 2. renk lifestyle → 4) Flat-lay → 5) 4-6'lı renk kartelası → 6) Beden tablosu → 7) Kumaş kalitesi → 8) Yıkama bakımı → 9) Kargo süresi → 10) Hediye/destek kartı.</div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Etsy Ops (Kâr Hesaplayıcı & Güvenli Açılış — @pod-ops Ece) -->
+      <section class="view" id="view-etsy-ops">
+        <div class="venture-workspace-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Canlı Etsy POD Net Kâr Hesaplayıcı</h3>
+                <p class="muted" style="margin:2px 0 0">Zarar ettiren fiyatla listeleme yapma — tüm Etsy &amp; Printify kesintileri dahil net kâr.</p>
+              </div>
+            </div>
+            <div class="seed-chips" style="margin-top:0;margin-bottom:12px">
+              <span class="muted">Hazır Kalıp:</span>
+              <button type="button" class="mini-btn" data-preset-cost="12.50" data-preset-ship="4.75" data-preset-price="29.99">Comfort Colors 1717 ($12.50)</button>
+              <button type="button" class="mini-btn" data-preset-cost="9.50" data-preset-ship="4.75" data-preset-price="26.99">Bella+Canvas 3001 ($9.50)</button>
+              <button type="button" class="mini-btn" data-preset-cost="14.50" data-preset-ship="6.50" data-preset-price="39.99">Gildan 18000 ($14.50)</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="field-row">
+                <label class="field">
+                  <span>Satış Fiyatı ($)</span>
+                  <input type="number" id="calc-price" step="0.01" value="29.99" />
+                </label>
+                <label class="field">
+                  <span>Müşteriden Kargo ($)</span>
+                  <input type="number" id="calc-cust-ship" step="0.01" value="0" />
+                </label>
+                <label class="field">
+                  <span>Printify Ürün ($)</span>
+                  <input type="number" id="calc-cost" step="0.01" value="12.50" />
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Printify Kargo ($)</span>
+                  <input type="number" id="calc-ship" step="0.01" value="4.75" />
+                </label>
+                <label class="field">
+                  <span>Etsy Ads Payı (%)</span>
+                  <input type="number" id="calc-ads" step="0.5" value="8" />
+                </label>
+                <label class="field">
+                  <span>İşlem + Ödeme (%)</span>
+                  <input type="number" id="calc-fee-pct" step="0.1" value="9.5" />
+                </label>
+                <label class="field">
+                  <span>İndirim Görünümü (%)</span>
+                  <input type="number" id="calc-discount" step="5" min="0" max="60" value="25" />
+                </label>
+              </div>
+              <div class="score-preview-bar" style="margin-top:4px">
+                <div>
+                  <span class="muted">Net Kâr (Tişört Başı)</span>
+                  <strong id="calc-net-profit">$0.00</strong>
+                </div>
+                <div>
+                  <span class="muted">Kâr Marjı</span>
+                  <strong id="calc-margin">0%</strong>
+                </div>
+                <div>
+                  <span class="muted">Başabaş</span>
+                  <strong id="calc-breakeven">$0.00</strong>
+                </div>
+                <div>
+                  <span class="muted">Etsy Etiket Fiyatı</span>
+                  <strong id="calc-list-price">$39.99</strong>
+                </div>
+                <span class="verdict-badge verdict-win" id="calc-verdict">SAĞLAM</span>
+              </div>
+              <div class="muted" id="calc-breakdown"></div>
+              <div class="discover-actions" style="margin-top:4px">
+                <span class="muted" style="align-self:center"><strong>@pod-ops Ece Hazır Metinler:</strong></span>
+                <button type="button" class="mini-btn" data-ece-tpl="partner">Printify Beyanı Kopyala</button>
+                <button type="button" class="mini-btn" data-ece-tpl="policy">Kargo/İade Politikası</button>
+                <button type="button" class="mini-btn" data-ece-tpl="tracking">Kargom Nerede Yanıtı</button>
+                <button type="button" class="mini-btn" data-ece-tpl="sizing">Beden/Kalıp Yanıtı</button>
+              </div>
+            </div>
+
+            <!-- TR Lokasyonu Kâr, 2XL-4XL 2x Kuralı & İndirim Merdiveni (Ders 5 & 6) -->
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+              <div class="panel-header" style="margin-bottom:10px">
+                <div>
+                  <h4 style="margin:0">TR Lokasyonu Kâr, 2XL–4XL (2× Kuralı) &amp; İndirim Merdiveni (Ders 5–6)</h4>
+                  <p class="muted" style="margin:2px 0 0;font-size:12px">Printify Premium ($10.72) + %25 Günlük İndirim + ABD Kargo ≤$6 + Everywhere Else (500/200 TL) koruması.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-calc-tr-pricing">Hesapla</button>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Liste Fiyatı (TL)</span>
+                  <input type="number" id="tr-list-tl" value="1100" step="10" />
+                </label>
+                <label class="field">
+                  <span>Günlük İndirim (%)</span>
+                  <input type="number" id="tr-disc-pct" value="25" step="5" min="0" max="50" />
+                </label>
+                <label class="field">
+                  <span>ABD Kargo (TL)</span>
+                  <input type="number" id="tr-ship-tl" value="200" step="10" />
+                </label>
+                <label class="field">
+                  <span>USD/TL Kuru</span>
+                  <input type="number" id="tr-usd-rate" value="40.5" step="0.5" />
+                </label>
+              </div>
+              <div id="tr-pricing-output" style="margin-top:10px"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Türkiye'den Güvenli Etsy &amp; Printify Açılış Checklist'i</h3>
+                <p class="muted" style="margin:2px 0 0">Ban/askı riskini sıfırlamak için sırayla tamamla.</p>
+              </div>
+              <strong id="checklist-progress" class="accent-green">0 / 0</strong>
+            </div>
+            <div id="etsy-checklist-box" class="simple-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Etsy Performance & Scaling (@pod-gm Kerem) -->
+      <section class="view" id="view-etsy-perf">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Yayındaki / Kayıtlı Ürün</span>
+            <strong class="kpi-value" id="perf-kpi-count">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Toplam İzlenme / Ort. CTR</span>
+            <strong class="kpi-value accent-cyan" id="perf-kpi-ctr">0 · %0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Toplam Satış</span>
+            <strong class="kpi-value accent-green" id="perf-kpi-sales">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Altın Kazanan (5x Ölçekle)</span>
+            <strong class="kpi-value accent-amber" id="perf-kpi-winners">0</strong>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>14–21 Günlük Performans &amp; Ölçekleme Tanı Panosu (@pod-gm Kerem)</h3>
+              <p class="muted" style="margin:2px 0 0">Yayındaki ürünlerin İzlenme, Tıklama, Favori ve Satış verisini gir — sistem otomatik olarak <strong>SEO değiştir / 1. Mockup değiştir / Fiyat test et / 5 Varyasyon üret</strong> kararını versin.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-kerem-weekly">Haftalık Toplantı Komutu</button>
+          </div>
+          <div id="etsy-perf-list" class="simple-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: Etsy POD Onay Kuyruğu & 6 Ajanlı Zincir Üretim -->
+      <section class="view" id="view-etsy-approvals">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Onay Bekleyen</span>
+            <strong class="kpi-value accent-amber" id="ap-kpi-pending">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Onaylandı (Yayına Hazır)</span>
+            <strong class="kpi-value accent-green" id="ap-kpi-approved">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Ortalama QA Puanı</span>
+            <strong class="kpi-value accent-cyan" id="ap-kpi-qa">0 / 100</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Ort. Net Kâr / Tişört</span>
+            <strong class="kpi-value accent-indigo" id="ap-kpi-profit">$0.00</strong>
+          </article>
+        </div>
+
+        <!-- Tek Tıkla 6 Ajanlı Sequential Zincir Üretim -->
+        <div class="panel pipeline-runner-panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="heading-with-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>6 Ajanlı Zincir Üretim Hattı</span>
+              </h3>
+              <p class="muted" style="margin:2px 0 0">Tek komutla Arda (Niş) → Lina (DTG Tasarım) → Mert (SEO) → Ece (Kâr) → Selim (5 Kapılı QA) sırayla çalışır ve paketi onay kuyruğuna düşürür.</p>
+            </div>
+            <span class="venture-badge" id="pipe-ai-mode-badge">Akıllı Motor Hazır</span>
+          </div>
+
+          <form id="etsy-pipeline-form" class="pipeline-runner-form">
+            <div class="pipeline-form-grid">
+              <label class="field-group">
+                <span>Hedef Niş / Anahtar Kelime *</span>
+                <input type="text" id="pipe-niche" required placeholder="Örn: sourdough bread baker, retro dog..." />
+              </label>
+              <label class="field-group">
+                <span>Mağaza Tasarım Tarzı</span>
+                <select id="pipe-style">
+                  <option value="Vintage / Retro Distressed">Vintage / Retro Distressed</option>
+                  <option value="Minimalist Tipografi">Minimalist Tipografi</option>
+                  <option value="Groovy / Pastel">Groovy / Pastel</option>
+                  <option value="Collegiate / Varsity">Collegiate / Varsity</option>
+                  <option value="Botanical / Line Art">Botanical / Line Art</option>
+                  <option value="90s Bootleg / Graphic">90s Bootleg / Graphic</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span>Tişört Kalıbı (Blank)</span>
+                <select id="pipe-blank">
+                  <option value="Comfort Colors 1717">Comfort Colors 1717</option>
+                  <option value="Bella+Canvas 3001">Bella+Canvas 3001</option>
+                  <option value="Gildan 18000 Sweatshirt">Gildan 18000 Sweatshirt</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span>Satış Fiyatı ($)</span>
+                <input type="number" id="pipe-price" step="0.01" min="18" max="65" value="29.99" />
+              </label>
+            </div>
+            <div class="pipeline-form-bottom">
+              <input type="text" id="pipe-angle" placeholder="Opsiyonel 2x Özgünlük Açısı (Örn: el çizimi detay + sıcak retro tipografi)" />
+              <button type="submit" class="btn btn-primary" id="btn-run-pipeline">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>Zinciri Başlat</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="pipe-status-bar" class="pipe-status-bar hidden"></div>
+        </div>
+
+        <!-- Human-in-the-Loop Onay Kuyruğu -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="heading-with-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Kurucu Onay Kuyruğu · @pod-qa Selim</span>
+              </h3>
+              <p class="muted" style="margin:2px 0 0">Hiçbir ürün paketi 5 kapılı QA denetiminden ve onay kararından geçmeden yayına hazır sayılmaz.</p>
+            </div>
+            <div class="filter-bar" id="approval-filters" style="margin:0">
+              <button type="button" class="filter-pill active" data-ap-filter="pending">Bekleyenler</button>
+              <button type="button" class="filter-pill" data-ap-filter="approved">Onaylananlar</button>
+              <button type="button" class="filter-pill" data-ap-filter="revision">Revize</button>
+              <button type="button" class="filter-pill" data-ap-filter="all">Tümü</button>
+            </div>
+          </div>
+          <div id="etsy-approvals-list" class="approvals-grid"></div>
         </div>
       </section>
 
@@ -268,6 +1200,368 @@
         <div class="spacer"></div>
         <button type="button" class="btn btn-ghost" data-close-dialog="profile-dialog">İptal</button>
         <button type="submit" class="btn btn-primary">Profili Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Etsy POD Candidate / Outlier Scorer -->
+  <dialog id="etsy-dialog" class="modal modal-wide">
+    <form id="etsy-form" method="dialog">
+      <div class="modal-header">
+        <h3 id="etsy-dialog-title">Etsy POD Adayı — Outlier Doğrulama &amp; Skorlama</h3>
+        <button type="button" class="icon-btn" data-close-dialog="etsy-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="etsy-id" />
+        <div class="score-preview-bar" id="etsy-score-preview">
+          <div>
+            <span class="muted">Canlı Outlier Skoru</span>
+            <strong id="etsy-preview-score">0 / 100</strong>
+          </div>
+          <span class="verdict-badge" id="etsy-preview-verdict">DOĞRULA</span>
+        </div>
+
+        <div class="field-row">
+          <label class="field" style="flex:2">
+            <span>Anahtar Kelime / Niş *</span>
+            <input type="text" id="etsy-keyword" required placeholder="Örn: sourdough bread baker vintage shirt" />
+          </label>
+          <label class="field" style="flex:1">
+            <span>Kategori</span>
+            <input type="text" id="etsy-category" placeholder="Örn: Homesteading" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Etsy Toplam Sonuç (Rekabet)</span>
+            <input type="number" id="etsy-results" min="0" placeholder="Örn: 1450 (İdeal < 4000)" />
+          </label>
+          <label class="field">
+            <span>En Genç Çok Satan Yaşı (Gün)</span>
+            <input type="number" id="etsy-age" min="0" placeholder="Örn: 45 (İdeal ≤ 90)" />
+          </label>
+          <label class="field">
+            <span>Aylık Tahmini Satış</span>
+            <input type="number" id="etsy-sales" min="0" placeholder="Örn: 40" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Etsy Talep Sinyali</span>
+            <select id="etsy-signal">
+              <option value="bestseller">Bestseller Rozeti Var (+15)</option>
+              <option value="in_carts">20+ in carts / Son 24s Satış (+13)</option>
+              <option value="popular_now">Popular Now Rozeti (+11)</option>
+              <option value="steady" selected>Normal / Taze Yorumlar (+7)</option>
+              <option value="weak">Zayıf / Satış Sinyali Yok (+2)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Trademark / Telif Durumu</span>
+            <select id="etsy-tm">
+              <option value="clean">Temiz — Telif/Marka Yok (+10)</option>
+              <option value="check" selected>Kontrol Edilecek (+4)</option>
+              <option value="risky">Riskli — Marka/Dizi/Ünlü (0 / ELE)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Süreç Durumu</span>
+            <select id="etsy-status">
+              <option value="candidate">Aday</option>
+              <option value="validated">Doğrulandı</option>
+              <option value="designing">Tasarım Aşamasında</option>
+              <option value="listed">Etsy'de Yayında</option>
+              <option value="rejected">Elendi</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Hedef Satış Fiyatı ($)</span>
+            <input type="number" id="etsy-price" step="0.01" min="10" value="28.99" />
+          </label>
+          <label class="field">
+            <span>Tişört Kalıbı &amp; Renkler</span>
+            <input type="text" id="etsy-blank" placeholder="Comfort Colors 1717 (Pepper / Ivory)" />
+          </label>
+          <label class="field checkbox-field">
+            <span>Küçük Mağaza Kanıtı</span>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="etsy-small-shop" />
+              <span>&lt;1.000 satışlı mağazada bile satıyor (+10)</span>
+            </label>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Tasarım Tarzı (Style)</span>
+            <select id="etsy-style-type">
+              <option value="Vintage / Retro Distressed">Vintage / Retro Distressed</option>
+              <option value="Minimalist Tipografi">Minimalist Tipografi</option>
+              <option value="90s Bootleg / Graphic">90s Bootleg / Graphic</option>
+              <option value="Collegiate / Varsity">Collegiate / Varsity</option>
+              <option value="Botanical / Line Art">Botanical / Line Art</option>
+              <option value="Groovy / Pastel">Groovy / Pastel</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mağaza Tarz Tutarlılığı (Zorunlu Kapı)</span>
+            <select id="etsy-shop-consistency">
+              <option value="consistent" selected>Net Tek Tarz Var (Geçer)</option>
+              <option value="partial">Kısmen Tutarlı</option>
+              <option value="none">Tarz Yok / Karışık Mağaza (0 / ELE)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Referans Outlier Etsy Linki (opsiyonel)</span>
+          <input type="url" id="etsy-ref-url" placeholder="https://www.etsy.com/listing/..." />
+        </label>
+
+        <label class="field">
+          <span>2x Daha İyi Tasarım &amp; Farklılaşma Notu</span>
+          <textarea id="etsy-angle" rows="2" placeholder="Birebir kopyalamadan nasıl daha iyi yapacağız? (Tipografi, espri, renk paleti, mockup)"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger hidden" id="btn-delete-etsy">Sil</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="etsy-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Adayı Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Etsy Model Shop Analyzer -->
+  <dialog id="shop-dialog" class="modal modal-wide">
+    <form id="shop-form" method="dialog">
+      <div class="modal-header">
+        <h3 id="shop-dialog-title">Model Rakip Mağaza Ekle / Analiz Et</h3>
+        <button type="button" class="icon-btn" data-close-dialog="shop-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="shop-id" />
+        <div class="score-preview-bar">
+          <div>
+            <span class="muted">Model Mağaza Skoru (Tarz Yoksa Otomatik 0)</span>
+            <strong id="shop-preview-score">0 / 100</strong>
+          </div>
+          <span class="verdict-badge" id="shop-preview-verdict">İNCELE</span>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Etsy Mağaza Adı *</span>
+            <input type="text" id="shop-name" required placeholder="Örn: RetroPineApparel" />
+          </label>
+          <label class="field">
+            <span>Mağaza Linki (URL)</span>
+            <input type="url" id="shop-url" placeholder="https://www.etsy.com/shop/..." />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Baskın Tasarım Tarzı</span>
+            <select id="shop-style-type">
+              <option value="Vintage / Retro Distressed">Vintage / Retro Distressed</option>
+              <option value="Minimalist Tipografi">Minimalist Tipografi</option>
+              <option value="90s Bootleg / Graphic">90s Bootleg / Graphic</option>
+              <option value="Collegiate / Varsity">Collegiate / Varsity</option>
+              <option value="Botanical / Line Art">Botanical / Line Art</option>
+              <option value="Groovy / Pastel">Groovy / Pastel</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Mağaza Tarz Tutarlılığı (Zorunlu Kapı)</span>
+            <select id="shop-consistency">
+              <option value="consistent">Çok Net Tek Tarz (+35)</option>
+              <option value="partial">Kısmen Tutarlı (+15)</option>
+              <option value="none">Tarz Yok / Karışık Mağaza (0 / ELE)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tekrarlanabilirlik (Canva/AI)</span>
+            <select id="shop-replicability">
+              <option value="easy">Kolay &amp; Hızlı (+20)</option>
+              <option value="medium">Orta (+12)</option>
+              <option value="hard">Zor / El Çizimi (+4)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Toplam Satış</span>
+            <input type="number" id="shop-sales" min="0" placeholder="Örn: 2400" />
+          </label>
+          <label class="field">
+            <span>Aktif Ürün (Listing) Sayısı</span>
+            <input type="number" id="shop-listings" min="1" placeholder="Örn: 65" />
+          </label>
+          <label class="field">
+            <span>Mağaza Yaşı (Ay)</span>
+            <input type="number" id="shop-age" min="0" placeholder="Örn: 8" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Kullandığı Mockup &amp; Tişört Tarzı</span>
+          <input type="text" id="shop-mockup" placeholder="Örn: Comfort Colors 1717 Pepper/Ivory, doğal ışıklı lifestyle model" />
+        </label>
+
+        <label class="field">
+          <span>Tekrarlanan Tasarım Formülü (Font, Yerleşim, Renk)</span>
+          <textarea id="shop-formula" rows="2" placeholder="Örn: Üstte kavisli retro serif başlık + ortada tek renk distressed çizim + altta alt yazı"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field" style="flex:2">
+            <span>En Çok Satan Ürün Adı (opsiyonel)</span>
+            <input type="text" id="shop-top-title" placeholder="Örn: Comfort Colors Vintage Retro Graphic Tee" />
+          </label>
+          <label class="field" style="flex:1">
+            <span>Fiyat ($)</span>
+            <input type="number" id="shop-top-price" step="0.01" min="5" value="28.99" />
+          </label>
+        </div>
+        <label class="field">
+          <span>En Çok Satan Ürün Linki (opsiyonel)</span>
+          <input type="url" id="shop-top-url" placeholder="https://www.etsy.com/listing/..." />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger hidden" id="btn-delete-shop">Sil</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="shop-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Model Mağazayı Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: eRank CSV / Table Import -->
+  <dialog id="erank-dialog" class="modal modal-wide">
+    <form id="erank-form" method="dialog">
+      <div class="modal-header">
+        <h3>eRank Veri İçe Aktarma (CSV Dosyası veya Tablo Yapıştır)</h3>
+        <button type="button" class="icon-btn" data-close-dialog="erank-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="discover-actions">
+          <span class="muted" style="align-self:center"><strong>eRank Kısayolları:</strong></span>
+          <a class="link-pill link-pill-accent" href="https://erank.com/top-sellers" target="_blank" rel="noopener noreferrer">eRank Top Sellers ↗</a>
+          <a class="link-pill link-pill-accent" href="https://erank.com/shop-search" target="_blank" rel="noopener noreferrer">eRank Shop Search ↗</a>
+          <a class="link-pill" href="https://erank.com/keyword-tool" target="_blank" rel="noopener noreferrer">eRank Keyword Tool ↗</a>
+          <a class="link-pill" href="https://erank.com/trend-buzz" target="_blank" rel="noopener noreferrer">eRank Trend Buzz ↗</a>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Hedef Tarz</span>
+            <select id="erank-style">
+              <option value="Vintage / Retro Distressed">Vintage / Retro Distressed</option>
+              <option value="Minimalist Tipografi">Minimalist Tipografi</option>
+              <option value="Groovy / Pastel">Groovy / Pastel</option>
+              <option value="Collegiate / Varsity">Collegiate / Varsity</option>
+              <option value="Botanical / Line Art">Botanical / Line Art</option>
+              <option value="90s Bootleg / Graphic">90s Bootleg / Graphic</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Niş / Konu Etiketi</span>
+            <input type="text" id="erank-niche" placeholder="Örn: sourdough, bookish, dog" value="eRank T-Shirt" />
+          </label>
+          <label class="field">
+            <span>Yaş Filtresi (Otomatik Ele)</span>
+            <select id="erank-age-range">
+              <option value="0_6">0–6 Ay (6 ay ve aşağısı)</option>
+              <option value="6_12">6–12 Ay (6 ay üstü, maks 1 yıl)</option>
+              <option value="0_12" selected>0–12 Ay (Maks 1 yıl)</option>
+              <option value="0_24">≤ 24 Ay (2024–2026)</option>
+              <option value="all">Tüm Yaşlar</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Min Günlük Satış</span>
+            <input type="number" id="erank-min-daily" step="0.5" min="0" value="1" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>eRank CSV Dosyası Seç (.csv / .tsv / .txt)</span>
+          <input type="file" id="erank-file-input" accept=".csv,.tsv,.txt,text/csv,text/plain" />
+        </label>
+
+        <label class="field">
+          <span>veya eRank Tablosunu Doğrudan Yapıştır (Başlık Satırı Dahil — Ctrl+C / Ctrl+V)</span>
+          <textarea id="erank-raw-text" rows="6" required placeholder="Shop Name,Total Sales,Active Listings,Opened,Top Listing,Price&#10;OrnekMagaza,1250,45,Jan 2026,Vintage Retro Tee,28.99"></textarea>
+        </label>
+
+        <div id="erank-import-result" class="muted"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="erank-dialog">Kapat</button>
+        <button type="submit" class="btn btn-primary">Filtrele &amp; İçe Aktar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Gemini AI API Key -->
+  <dialog id="gemini-api-dialog" class="modal">
+    <form id="gemini-api-form" method="dialog">
+      <div class="modal-header">
+        <h3>Gemini AI Motoru Bağlantısı (Metin + Görsel + Vision)</h3>
+        <button type="button" class="icon-btn" data-close-dialog="gemini-api-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0">
+          <a class="kw-main-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey ↗</a> adresinden ücretsiz <strong>Gemini API Key</strong> alıp buraya yapıştır. Anahtar sadece senin bilgisayarında (<code>company/etsy_pod/config.json</code>) saklanır.
+        </p>
+        <label class="field">
+          <span>Gemini API Key</span>
+          <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." />
+        </label>
+        <div id="gemini-api-status" class="muted"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="gemini-api-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Anahtarı Kaydet &amp; Test Et</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Etsy Open API v3 Key -->
+  <dialog id="etsy-api-dialog" class="modal">
+    <form id="etsy-api-form" method="dialog">
+      <div class="modal-header">
+        <h3>Resmi Etsy Open API v3 Bağlantısı (50+ Canlı Mağaza)</h3>
+        <button type="button" class="icon-btn" data-close-dialog="etsy-api-dialog" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0">
+          <a class="kw-main-link" href="https://www.etsy.com/developers/your-apps" target="_blank" rel="noopener noreferrer">etsy.com/developers/your-apps ↗</a> sayfasından aldığın <strong>Keystring</strong> ve <strong>Shared Secret</strong> bilgilerini gir (sadece senin bilgisayarında saklanır).
+        </p>
+        <label class="field">
+          <span>Keystring</span>
+          <input type="text" id="etsy-api-key-input" placeholder="Örn: 1aa2bb33c44d55eeeeee6fff" />
+        </label>
+        <label class="field">
+          <span>Shared Secret</span>
+          <input type="password" id="etsy-api-secret-input" placeholder="Örn: a1b2c3d4e5" />
+        </label>
+        <div id="etsy-api-status" class="muted"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-ghost" data-close-dialog="etsy-api-dialog">İptal</button>
+        <button type="submit" class="btn btn-primary">Anahtarı Kaydet</button>
       </div>
     </form>
   </dialog>

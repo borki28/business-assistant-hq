@@ -1,24 +1,20 @@
-# Python
+# Secrets & API Keys (NEVER commit)
+.env
+.env.*
+company/etsy_pod/config.json
+*backup*codes*
+
+# Commercial / Heavy Binary Mockup & Generated Assets
+company/etsy_pod/mockups/
+company/etsy_pod/mockup_packs/
+company/etsy_pod/designs/
+*.zip
+
+# Python / OS / Editor
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
-env/
-*.egg-info/
-dist/
-build/
-
-# Secrets & Environment
-.env
-.env.*
-!.env.example
-*.key
-*.pem
-
-# IDE & OS
-.vscode/
-.idea/
 .DS_Store
 Thumbs.db
-outputs/

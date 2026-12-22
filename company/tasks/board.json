@@ -1,6 +1,90 @@
 {
-  "nextId": 111,
+  "nextId": 118,
   "tasks": [
+    {
+      "id": "T-117",
+      "title": "Etsy POD v3: 7-Ders Filtreli Konsept Öneri Motoru, 10-Görsel Watermelon Mocks Stüdyosu, Ders 6 QA & TR Kâr Motoru",
+      "description": "Danışmanlık derslerinden çıkarılan filtreli otomatik konsept/niş öneri motoru, kurucunun 15 renkli Watermelon Mocks paketiyle çalışan otomatik 10 görsel (Thumbnail + 8 renk + Size/Color Chart + ZIP) stüdyosu, Ders 6 sıkı QA denetimi ve TR lokasyonu 2XL-4XL 2x kâr hesaplayıcısı panele kuruldu.",
+      "assignee": "cto",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "konsept-motoru", "mockup", "qa", "tr-pricing"],
+      "deliverable": "dashboard/server.py",
+      "createdAt": "2026-12-23T01:58:00+03:00",
+      "updatedAt": "2026-12-23T02:05:00+03:00"
+    },
+    {
+      "id": "T-116",
+      "title": "Etsy POD: 7 Zoom Danışmanlık Dersi & Mevcut Varlık Sentezi + Yeni Ana Plan",
+      "description": "Kurucunun etsy.zip danışmanlık arşivindeki 7 Zoom dersi (Furkan Demirel), 15 renkli Watermelon Mocks Comfort Colors 1717 paketi ve mevcut mağaza varlıkları analiz edilerek güncellenmiş Etsy POD oyun kitabı ve panel yükseltme planı oluşturuldu.",
+      "assignee": "pod-gm",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "danismanlik", "planlama", "playbook"],
+      "deliverable": "company/deliverables/operations/2026-12-23-etsy-danismanlik-ozeti-ve-yeni-plan.md",
+      "createdAt": "2026-12-23T01:45:00+03:00",
+      "updatedAt": "2026-12-23T01:55:00+03:00"
+    },
+    {
+      "id": "T-115",
+      "title": "Etsy POD v2: 6 Ajanlı Zincir Üretim, @pod-qa Selim (5 Kapılı Denetim), Onay Kuyruğu & FounderOS UI",
+      "description": "4 Reels analizinden çıkan Human-in-the-Loop onay kuyruğu, 5 kapılı QA kontrol ajanı (@pod-qa Selim), tek tık 6 ajanlı sequential zincir hattı ve modern FounderOS arayüz yenilemesi Etsy POD sistemine eklendi.",
+      "assignee": "cto",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "qa", "pipeline", "ui-ux", "dashboard"],
+      "deliverable": "dashboard/server.py",
+      "createdAt": "2026-12-22T23:36:00+03:00",
+      "updatedAt": "2026-12-22T23:45:00+03:00"
+    },
+    {
+      "id": "T-114",
+      "title": "Etsy POD: Yerel panelde Canlı Ürün Avcısı, Outlier Skorlama & Aday Havuzu",
+      "description": "Dashboard içine ücretsiz canlı long-tail niş keşif motoru, 100 puanlık outlier skorlayıcı, tek tıkla Etsy/Bestseller/Trends/USPTO doğrulama linkleri ve aday havuzu eklendi.",
+      "assignee": "cto",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "otomasyon", "dashboard"],
+      "deliverable": "dashboard/server.py",
+      "createdAt": "2026-12-17T18:18:00+03:00",
+      "updatedAt": "2026-12-17T18:27:00+03:00"
+    },
+    {
+      "id": "T-113",
+      "title": "Etsy POD: İlk 10 Outlier T-Shirt Tasarım Brief'i, Mockup & SEO Şablon Paketi",
+      "description": "Etsy'de doğrulanan nişler için 10 tasarım brief'i, 10 görsellik listeleme yapısı, 140 karakter başlık ve 13 etiket SEO şablonları.",
+      "assignee": "cmo",
+      "status": "todo",
+      "priority": "high",
+      "tags": ["etsy", "pod", "tasarım", "seo", "mockup"],
+      "deliverable": "",
+      "createdAt": "2026-12-17T18:18:00+03:00",
+      "updatedAt": "2026-12-17T18:18:00+03:00"
+    },
+    {
+      "id": "T-112",
+      "title": "Etsy POD: Sıfırdan Mağaza Açılış SOP, Printify Seçimi & Kâr Marjı Tablosu",
+      "description": "Türkiye'den güvenli Etsy mağaza açılış checklist'i, Printify (Bella+Canvas 3001 / Comfort Colors 1717) tedarikçi seçimi ve tüm kesintiler dahil net kâr tablosu.",
+      "assignee": "pod-ops",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "mağaza-kurulum", "printify", "fiyatlandırma"],
+      "deliverable": "company/deliverables/operations/2026-12-17-etsy-pod-acilis-printify-ve-kar-sop.md",
+      "createdAt": "2026-12-17T18:18:00+03:00",
+      "updatedAt": "2026-12-17T20:21:00+03:00"
+    },
+    {
+      "id": "T-111",
+      "title": "Etsy POD: Sıfırdan Kurulum & Veri Odaklı Niş Avı Ana Planı",
+      "description": "eRank filtreleme + Etsy outlier doğrulama merkezli, yalnızca T-Shirt odaklı 5 fazlı sıfırdan kurulum ve büyüme yol haritası.",
+      "assignee": "ceo",
+      "status": "done",
+      "priority": "high",
+      "tags": ["etsy", "pod", "planlama", "strateji"],
+      "deliverable": "company/deliverables/operations/2026-12-17-etsy-pod-ana-plan.md",
+      "createdAt": "2026-12-17T18:18:00+03:00",
+      "updatedAt": "2026-12-17T18:18:00+03:00"
+    },
     {
       "id": "T-110",
       "title": "Coniiwear: Haftalık paylaşım takvimi & profil/Shopier dönüşüm checklist'i",
@@ -51,15 +135,15 @@
     },
     {
       "id": "T-105",
-      "title": "Etsy POD T-Shirt: Niş, trend ve 13 etiket SEO araştırması",
-      "description": "Etsy Print-on-Demand tişört pazarı için yüksek potansiyelli 5 alt niş, rakip analizi ve örnek başlık/etiket (13 tag) şablonları.",
+      "title": "Etsy POD T-Shirt: eRank Filtreleme, Etsy Outlier Doğrulama SOP & İlk Aday Nişler",
+      "description": "eRank/EverBee filtre kriterleri, Etsy'de kısa sürede çok satan düşük rekabetli (outlier) tişört doğrulama rehberi, 100 puanlık niş skorlama matrisi ve ilk aday T-shirt nişleri.",
       "assignee": "cro",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "high",
-      "tags": ["etsy", "pod", "seo", "araştırma"],
-      "deliverable": "",
+      "tags": ["etsy", "pod", "erank", "outlier", "araştırma"],
+      "deliverable": "company/etsy_pod/candidates.json",
       "createdAt": "2026-11-24T02:35:00+03:00",
-      "updatedAt": "2026-11-24T02:35:00+03:00"
+      "updatedAt": "2026-12-17T18:27:00+03:00"
     },
     {
       "id": "T-107",

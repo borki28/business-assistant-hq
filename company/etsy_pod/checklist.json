@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "id": "chk-1", "group": "1. Hesap Güvenliği (Ders 1)", "text": "VPN/Proxy kapalı; adres ve banka bilgilerinde yalnızca İngilizce karakter, SMS yerine Google Authenticator 2FA aktif.", "done": false },
+    { "id": "chk-2", "group": "1. Hesap Güvenliği (Ders 1)", "text": "Printify (Florida) üretim ortağı beyanı: 'Another company or person → Finished product → Made to order'.", "done": false },
+    { "id": "chk-3", "group": "2. Kargo & Fiyat Kritik Ayarları (Ders 5)", "text": "KRİTİK: Printify'ın doları TL yazdığı kargo tablosunu düzelt; ABD kargo ≤$6 (~200 TL), Everywhere Else = 500 TL + 200 TL (asla 0 TL bırakma!).", "done": false },
+    { "id": "chk-4", "group": "2. Kargo & Fiyat Kritik Ayarları (Ders 5)", "text": "Printify'dan yalnızca 1 ürün yayınla (şablon gelsin); sonraki tüm ürünleri Etsy'den Copy yaparak 2 dakikada yükle.", "done": false },
+    { "id": "chk-5", "group": "2. Kargo & Fiyat Kritik Ayarları (Ders 5)", "text": "Fiyat yalnızca Size'a göre değişsin: S–XL 1.100 TL, 2XL/3XL/4XL için Printify farkını 2× ekleyerek fiyatla; 15 Comfort Colors rengini tanımla.", "done": false },
+    { "id": "chk-6", "group": "3. Mağaza Ayarları & İndirim Motoru (Ders 6)", "text": "Shop Title'a niş anahtar kelimelerini yaz, 2400×600px banner ekle, Message to Buyers'a teşekkür + yorum öncesi mesaj çağrısı koy.", "done": false },
+    { "id": "chk-7", "group": "3. Mağaza Ayarları & İndirim Motoru (Ders 6)", "text": "Ay başında 30 günlük %25 indirimi (aynı gün başla–bit) tek seferde planla → 'Sale ends in X hours' aciliyet rozeti.", "done": false },
+    { "id": "chk-8", "group": "3. Mağaza Ayarları & İndirim Motoru (Ders 6)", "text": "Otomatik kupon merdivenini aç: Favorileyenlere %30 · Sepeti Terk Edenlere %35 · Tekrar Alım (Thank You) %35.", "done": false },
+    { "id": "chk-9", "group": "4. Lansman & Etsy Ads (Ders 6)", "text": "İlk 15–20 ürün yayına girince ilk 5–10 sipariş ve yorum ivmesi için $1/gün Etsy Ads başlat; günde 5 yeni listeleme ritmini koru.", "done": false }
+  ]
+}

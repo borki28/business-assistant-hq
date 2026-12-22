@@ -1,0 +1,145 @@
+{
+  "nextId": 102,
+  "approvals": [
+    {
+      "id": "AP-101",
+      "listingId": "EL-101",
+      "venture": "etsy",
+      "type": "etsy_listing_pack",
+      "status": "pending",
+      "founderNote": "",
+      "aiUsed": false,
+      "source": "Akıllı Şablon Motoru",
+      "item": {
+        "title": "Vintage Sourdough Bread Baker Shirt, Retro Sourdough Bread Baker Tee, Comfort Colors 1717 Heavyweight Unisex T-Shirt, Gift for Sourdough Bre",
+        "slogan": "Sourdough Bread Baker",
+        "niche": "sourdough bread baker",
+        "styleType": "Vintage / Retro Distressed",
+        "blank": "Comfort Colors 1717",
+        "priceUsd": 29.99,
+        "prompt": "2D flat vector t-shirt graphic design ONLY on solid transparent/clean background, NO mockup, NO shirt, NO model. Theme: 'Sourdough Bread Baker' (sourdough bread baker). Style: Vintage / Retro Distressed, crisp distressed vintage screenprint ink texture, balanced retro badge typography, limited 3-color muted heritage palette (cream, terracotta, charcoal), high contrast for dark garment DTG printing, 4500x5400px 300 DPI print-ready artwork. Creative differentiator: El cizimi eksi maya kavanozu + sicak vintage tipografi.",
+        "description": "Elevate your everyday wardrobe with this original Vintage Sourdough Bread Baker graphic tee.\n\nWHY YOU'LL LOVE IT:\n• Printed on genuine Comfort Colors 1717 — soft, durable, lived-in comfort\n• Crisp DTG eco-friendly ink designed to stay vibrant wash after wash\n• Relaxed unisex fit — size up 1–2 sizes for a trendy oversized look\n• Thoughtful gift for sourdough bread baker enthusiasts, birthdays, and holidays\n\nCARE INSTRUCTIONS:\nWash inside out in cold water with similar colors. Tumble dry low or hang dry. Do not iron directly over print.",
+        "tags": [
+          "sourdough bread",
+          "vintage sourdough",
+          "retro sourdough",
+          "vintage graphic tee",
+          "comfort colors 1717",
+          "garment dyed shirt",
+          "unisex vintage tee",
+          "aesthetic graphic",
+          "trendy gift shirt",
+          "casual cotton tee",
+          "retro t shirt",
+          "oversized tee",
+          "gift for her"
+        ],
+        "angle": "El cizimi eksi maya kavanozu + sicak vintage tipografi"
+      },
+      "profit": {
+        "priceUsd": 29.99,
+        "prodCost": 13.25,
+        "shipCost": 4.75,
+        "etsyFees": 3.6,
+        "totalCost": 21.6,
+        "netProfit": 8.39,
+        "marginPct": 28.0,
+        "provider": "Printify (SwiftPOD / Monster Digital)"
+      },
+      "qa": {
+        "score": 100,
+        "verdict": "GEÇTİ",
+        "passed": true,
+        "tmHits": [],
+        "profit": {
+          "priceUsd": 29.99,
+          "prodCost": 13.25,
+          "shipCost": 4.75,
+          "etsyFees": 3.6,
+          "totalCost": 21.6,
+          "netProfit": 8.39,
+          "marginPct": 28.0,
+          "provider": "Printify (SwiftPOD / Monster Digital)"
+        },
+        "gates": [
+          {
+            "id": "trademark",
+            "name": "USPTO / Telif Güvenliği",
+            "score": 30,
+            "max": 30,
+            "status": "pass",
+            "detail": "Yasaklı marka/telif listesi temiz (USPTO manuel son kontrol önerilir)."
+          },
+          {
+            "id": "seo",
+            "name": "Etsy SEO Teknik Kontrol",
+            "score": 25,
+            "max": 25,
+            "status": "pass",
+            "detail": "140 krk başlık ve 13×(≤20 krk) etiket teknik olarak eksiksiz."
+          },
+          {
+            "id": "profit",
+            "name": "Net Kâr & Fiyat Güvenliği",
+            "score": 20,
+            "max": 20,
+            "status": "pass",
+            "detail": "Net kâr $8.39 (%28.0 marj) — sağlıklı eşik üstünde."
+          },
+          {
+            "id": "design",
+            "name": "Tasarım & 2x Özgünlük",
+            "score": 15,
+            "max": 15,
+            "status": "pass",
+            "detail": "Tarz (Vintage / Retro Distressed) ve DTG baskı prompt'u hazır."
+          },
+          {
+            "id": "listing",
+            "name": "Listeleme & Blank Hazırlığı",
+            "score": 10,
+            "max": 10,
+            "status": "pass",
+            "detail": "Comfort Colors 1717 açıklaması ve kargo/bakım detayları hazır."
+          }
+        ],
+        "checkedAt": "2026-12-22T23:45:56+03:00",
+        "checkedBy": "Selim (@pod-qa)"
+      },
+      "pipelineTrace": [
+        {
+          "agent": "pod-hunter",
+          "name": "Arda",
+          "status": "done",
+          "summary": "Niş hedeflendi: 'sourdough bread baker' (Vintage / Retro Distressed)"
+        },
+        {
+          "agent": "pod-designer",
+          "name": "Lina",
+          "status": "done",
+          "summary": "Özgün slogan 'Sourdough Bread Baker' + 300 DPI DTG prompt hazırlandı (Akıllı Şablon Motoru)"
+        },
+        {
+          "agent": "pod-seo",
+          "name": "Mert",
+          "status": "done",
+          "summary": "140 krk başlık + 13/13 etiket + açıklama üretildi"
+        },
+        {
+          "agent": "pod-ops",
+          "name": "Ece",
+          "status": "done",
+          "summary": "$29.99 satış → $8.39 net kâr (%28.0 marj) · Printify (SwiftPOD / Monster Digital)"
+        },
+        {
+          "agent": "pod-qa",
+          "name": "Selim",
+          "status": "done",
+          "summary": "5 Kapılı QA Denetimi: 100/100 (GEÇTİ) → Kurucu Onayına gönderildi"
+        }
+      ],
+      "createdAt": "2026-12-22T23:45:56+03:00",
+      "updatedAt": "2026-12-22T23:45:56+03:00"
+    }
+  ]
+}

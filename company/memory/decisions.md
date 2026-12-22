@@ -2,6 +2,16 @@
 
 Şirketin yönünü, önceliklerini ve çalışma prensiplerini etkileyen kararlar burada tarih sırasıyla tutulur.
 
+## 2026-12-17 — 3 İş Kolu Genel Müdürü ve Etsy POD Şirket Yapısı Kuruldu
+- **İş Kolu Genel Müdürleri:** `@pod-gm` Kerem (Etsy POD), `@conii-gm` Defne (Coniiwear), `@bist-gm` Yaman (Borsa/BIST).
+- **Etsy POD Uzman Kadrosu (`@pod-gm` altında):** `@pod-hunter` Arda (Outlier & Mağaza Avcısı), `@pod-designer` Lina (Tasarım & Mockup Direktörü), `@pod-seo` Mert (Etsy SEO & Listeleme), `@pod-ops` Ece (Printify, Fiyat & Kâr Operasyon).
+
+## 2026-12-17 — Etsy POD Sıfırdan Kurulum & Veri Odaklı Outlier Stratejisi
+- **Başlangıç Durumu:** Mağaza ve POD tedarikçi bağlantısı sıfırdan kurulacak; ilk ürün grubu yalnızca **T-Shirt** olacak.
+- **Metodoloji:** Önce **eRank** (ve EverBee/Alura destekli) filtreleriyle yüksek talep / düşük rekabetli nişler taranacak, ardından doğrudan **Etsy arama sonuçlarında** kısa sürede yüksek satış ivmesi yakalamış (**outlier**) ve düşük rekabetli tasarımlar doğrulanacak.
+- **Risk Kuralı:** USPTO/Trademark ve telif riski taşıyan (marka, dizi/film, ünlü, spor takımı) nişler kesinlikle elenecek; kazanan tasarımlar birebir kopyalanmadan daha güçlü tasarım + mockup + SEO ile üretilecek.
+- **Ana Plan:** `company/deliverables/operations/2026-12-17-etsy-pod-ana-plan.md`
+
 ## 2026-11-24 — 3 Ana İş Kolunun Tanımlanması
 - **İş Kolları:**
   1. **Coniiwear:** Instagram üzerinden özgün kurgulanmış kısa videolarla Shopier linkine trafik çeken giyim/ayakkabı satışı.
